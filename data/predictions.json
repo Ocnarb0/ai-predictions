@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-22",
-  "methodology": "Predictions are compiled strictly from dated public essays, interviews, trackers, benchmark sites, and video transcripts verified as of December 22, 2026. Each claim is graded honestly against real-world outcomes: Hit (clearly occurred on or before deadline), Partial (occurred in narrow form, internally only, or slipped modestly), Miss (2025 or 2026 deadline passed without the predicted outcome), or Pending (target date is 2027+ or still open).",
+  "methodology": "Predictions are compiled strictly from dated public essays, interviews, trackers, benchmark sites, and video transcripts verified as of December 22, 2026. Each claim is graded honestly against real-world outcomes: Hit (clearly occurred on or before deadline), Partial (occurred in narrow form, internally only, or slipped modestly), Miss (2025 or 2026 deadline passed without the predicted outcome), or Pending (target date is 2027+ or still open). Specificity tags each claim as Exact (a measurable numeric target, named release or binary testable event), Directional (a broad qualitative trend or outcome without a sharp threshold) or Scenario (a conditional, probabilistic or multi-step scenario forecast, such as AI 2027 milestones, Metaculus community medians or stated probabilities). Timing accuracy is tracked separately from the verdict: On-time (landed within its stated window), Early (happened noticeably ahead of its target date), Late (direction right or partly right, but it slipped past the original deadline), Missed (did not happen and has not happened since) or Pending. The 3-track lens sorts each prediction into Capability (model intelligence, reasoning, coding, research, benchmarks, AGI), Deployment (products, adoption, revenue, markets, compute and robotics/devices shipping) or Societal Impact (jobs, regulation, law, culture, safety/security incidents and politics), so forecasting camps can be compared track by track. Primary-source audit: a prediction is tiered primary only when its source link and, where present, its verdict link point to original material (papers, official lab/company posts or filings, Epoch/METR/Metaculus, the predictor's own posts or videos, or major outlets' direct interviews and reports); if either link is an aggregator or commentary recap it is tiered secondary.",
   "predictors": [
     {
       "id": "ai-2027",
@@ -259,7 +259,11 @@
       "sourceTitle": "AI 2027 Scenario (Footnote 10)",
       "sourceUrl": "https://ai-2027.com/footnotes",
       "verdictNote": "Missed the mid-2025 mark: in their Feb 2026 grading post, the authors noted the best actual score by late August 2025 was 74.5% (Claude Opus 4.1).",
-      "verdictSourceUrl": "https://convika.com/guides/ai-2027-predictions-vs-reality/"
+      "verdictSourceUrl": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+      "specificity": "scenario",
+      "timingStatus": "missed",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "ai2027-02",
@@ -273,7 +277,11 @@
       "sourceTitle": "AI 2027 Scenario",
       "sourceUrl": "https://ai-2027.com/",
       "verdictNote": "Arrived roughly four months later than forecasted: in April 2026 Anthropic reported Claude Mythos Preview surpassed nearly all human hackers at finding and exploiting vulnerabilities, though it withheld general release.",
-      "verdictSourceUrl": "https://convika.com/guides/ai-2027-predictions-vs-reality/"
+      "verdictSourceUrl": "https://www.anthropic.com/glasswing",
+      "specificity": "scenario",
+      "timingStatus": "late",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "ai2027-03",
@@ -287,7 +295,11 @@
       "sourceTitle": "AI 2027 Scenario (Footnote 29)",
       "sourceUrl": "https://ai-2027.com/footnotes",
       "verdictNote": "Effectively hit on schedule: in April 2026 Anthropic reported 79.6% on OSWorld-Verified for Claude Mythos Preview (and 72.7% for Claude Opus 4.6).",
-      "verdictSourceUrl": "https://convika.com/guides/ai-2027-predictions-vs-reality/"
+      "verdictSourceUrl": "https://www.anthropic.com/glasswing",
+      "specificity": "scenario",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "ai2027-04",
@@ -298,10 +310,14 @@
       "targetDate": "2026-12",
       "targetYear": 2026,
       "status": "hit",
-      "sourceTitle": "AI 2027 Scenario & Grading Post",
-      "sourceUrl": "https://convika.com/guides/ai-2027-predictions-vs-reality/",
+      "sourceTitle": "AI 2027 Scenario",
+      "sourceUrl": "https://ai-2027.com/",
       "verdictNote": "Exceeded: Anthropic's November 2026 S-1/A filing reported $33.2B revenue in the first 9 months of 2026 and an annualized run rate of ~$81B as of October 31, 2026.",
-      "verdictSourceUrl": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/"
+      "verdictSourceUrl": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
+      "specificity": "scenario",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "ai2027-05",
@@ -315,7 +331,11 @@
       "sourceTitle": "AI 2027 Scenario",
       "sourceUrl": "https://ai-2027.com/",
       "verdictNote": "Closely matched reality: Epoch AI estimated ~10% of global AI compute was in China (Oct 2026) and top Chinese model Kimi K3 trailed the US frontier by 4.4 months (Sep 2026).",
-      "verdictSourceUrl": "https://convika.com/guides/ai-2027-predictions-vs-reality/"
+      "verdictSourceUrl": "https://epoch.ai/data-insights/us-vs-china-eci",
+      "specificity": "scenario",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "ai2027-06",
@@ -329,7 +349,11 @@
       "sourceTitle": "Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All",
       "sourceUrl": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
       "verdictNote": "Pending for 2027. Authors shortened their timelines in Nov 2026 after METR estimated Anthropic's AI-assisted R&D progress was running ~2x faster (~5 months ahead of AI 2027's schedule).",
-      "verdictSourceUrl": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/"
+      "verdictSourceUrl": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "ade-01",
@@ -342,7 +366,11 @@
       "status": "pending",
       "sourceTitle": "Nobody Is Ready for What's Coming in AI in 2027? (0:41 — Cybersecurity Chaos?)",
       "sourceUrl": "https://www.youtube.com/watch?v=xVgPD4R5teI&t=41s",
-      "verdictNote": "Pending for 2027. Published Dec 22, 2026; predicts businesses temporarily disconnecting systems and the US government relying on frontier labs like Anthropic and OpenAI for defense."
+      "verdictNote": "Pending for 2027. Published Dec 22, 2026; predicts businesses temporarily disconnecting systems and the US government relying on frontier labs like Anthropic and OpenAI for defense.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "ade-02",
@@ -355,7 +383,11 @@
       "status": "pending",
       "sourceTitle": "Nobody Is Ready for What's Coming in AI in 2027? (2:57 — Real Scientific Breakthroughs?)",
       "sourceUrl": "https://www.youtube.com/watch?v=xVgPD4R5teI&t=177s",
-      "verdictNote": "Pending for 2027. Points to autonomous robotic labs and funding for experimental validation of AI-generated hypotheses as closing the loop from theory to physical proof."
+      "verdictNote": "Pending for 2027. Points to autonomous robotic labs and funding for experimental validation of AI-generated hypotheses as closing the loop from theory to physical proof.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "ade-03",
@@ -368,7 +400,11 @@
       "status": "pending",
       "sourceTitle": "Nobody Is Ready for What's Coming in AI in 2027? (4:56 — The Hireable AI Employee)",
       "sourceUrl": "https://www.youtube.com/watch?v=xVgPD4R5teI&t=296s",
-      "verdictNote": "Pending for 2027. Expects the software-factory model to expand into multi-week autonomous digital workers with minimal human supervision."
+      "verdictNote": "Pending for 2027. Expects the software-factory model to expand into multi-week autonomous digital workers with minimal human supervision.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "ade-04",
@@ -381,7 +417,11 @@
       "status": "pending",
       "sourceTitle": "Nobody Is Ready for What's Coming in AI in 2027? (6:41 — Your Privacy Starts to Die)",
       "sourceUrl": "https://www.youtube.com/watch?v=xVgPD4R5teI&t=401s",
-      "verdictNote": "Pending for 2027. Cites multimodal models like OpenAI's Astra extracting private details from ordinary video footage."
+      "verdictNote": "Pending for 2027. Cites multimodal models like OpenAI's Astra extracting private details from ordinary video footage.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "ade-05",
@@ -394,7 +434,11 @@
       "status": "pending",
       "sourceTitle": "Nobody Is Ready for What's Coming in AI in 2027? (7:57 — Grand Theft Anthropic?)",
       "sourceUrl": "https://www.youtube.com/watch?v=xVgPD4R5teI&t=477s",
-      "verdictNote": "Pending for 2027. Predicts even top AI labs will struggle to defend their model weights and proprietary research from AI-assisted attackers."
+      "verdictNote": "Pending for 2027. Predicts even top AI labs will struggle to defend their model weights and proprietary research from AI-assisted attackers.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "ade-06",
@@ -407,7 +451,11 @@
       "status": "pending",
       "sourceTitle": "Nobody Is Ready for What's Coming in AI in 2027? (8:54 — 30 days from the Frontier?)",
       "sourceUrl": "https://www.youtube.com/watch?v=xVgPD4R5teI&t=534s",
-      "verdictNote": "Pending for 2027. Cites rapid late-2026 local-model progress (Qwen 4 35B, Mistral 5 Nano, Meta Muse Glimmer) and open-source recursive self-improvement tools."
+      "verdictNote": "Pending for 2027. Cites rapid late-2026 local-model progress (Qwen 4 35B, Mistral 5 Nano, Meta Muse Glimmer) and open-source recursive self-improvement tools.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "ade-07",
@@ -420,7 +468,11 @@
       "status": "pending",
       "sourceTitle": "Nobody Is Ready for What's Coming in AI in 2027? (12:59 — A social awakening?)",
       "sourceUrl": "https://www.youtube.com/watch?v=xVgPD4R5teI&t=779s",
-      "verdictNote": "Pending for 2027. Expects mainstream debate over the social contract, worker protections, and AI regulation as white-collar disruption widens."
+      "verdictNote": "Pending for 2027. Expects mainstream debate over the social contract, worker protections, and AI regulation as white-collar disruption widens.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "asch-01",
@@ -433,7 +485,11 @@
       "status": "pending",
       "sourceTitle": "Situational Awareness: I. From GPT-4 to AGI",
       "sourceUrl": "https://situational-awareness.ai/from-gpt-4-to-agi",
-      "verdictNote": "Pending for 2027. Algorithmic efficiency and agentic 'unhobbling' progressed rapidly through 2026, though consensus AGI has not arrived as of Dec 2026."
+      "verdictNote": "Pending for 2027. Algorithmic efficiency and agentic 'unhobbling' progressed rapidly through 2026, though consensus AGI has not arrived as of Dec 2026.",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "asch-02",
@@ -446,7 +502,11 @@
       "status": "pending",
       "sourceTitle": "Situational Awareness LP Q3 2026 Investor Letter (via Ctech)",
       "sourceUrl": "https://www.calcalistech.com/ctechnews/article/zcym6qyg7",
-      "verdictNote": "Pending for late 2027. Follows METR's Nov 2026 finding of ~2x AI-assisted R&D acceleration at Anthropic, though full automation remains ahead."
+      "verdictNote": "Pending for late 2027. Follows METR's Nov 2026 finding of ~2x AI-assisted R&D acceleration at Anthropic, though full automation remains ahead.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "secondary"
     },
     {
       "id": "asch-03",
@@ -459,7 +519,11 @@
       "status": "pending",
       "sourceTitle": "Situational Awareness LP Q3 2026 Letter (via FourWeekMBA Scorecard)",
       "sourceUrl": "https://fourweekmba.com/ai-aschenbrenners-2027-predictions-a-scorecard-well-track/",
-      "verdictNote": "Pending for end of 2027. Baseline in late 2026 was Anthropic's ~$81B disclosed run rate (Oct 2026), requiring >10x combined industry expansion in one year."
+      "verdictNote": "Pending for end of 2027. Baseline in late 2026 was Anthropic's ~$81B disclosed run rate (Oct 2026), requiring >10x combined industry expansion in one year.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "secondary"
     },
     {
       "id": "asch-04",
@@ -472,7 +536,11 @@
       "status": "pending",
       "sourceTitle": "Situational Awareness LP Q3 2026 Letter (via FourWeekMBA Scorecard)",
       "sourceUrl": "https://fourweekmba.com/ai-aschenbrenners-2027-predictions-a-scorecard-well-track/",
-      "verdictNote": "Pending for 2027. Made in his Nov 2026 Q3 investor letter after his fund posted a 65% Q3 net loss and doubled down on Anthropic."
+      "verdictNote": "Pending for 2027. Made in his Nov 2026 Q3 investor letter after his fund posted a 65% Q3 net loss and doubled down on Anthropic.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "secondary"
     },
     {
       "id": "asch-05",
@@ -485,7 +553,11 @@
       "status": "pending",
       "sourceTitle": "Situational Awareness LP Q3 2026 Letter (via FourWeekMBA Scorecard)",
       "sourceUrl": "https://fourweekmba.com/ai-aschenbrenners-2027-predictions-a-scorecard-well-track/",
-      "verdictNote": "Pending for 2028. One of the most aggressive public superintelligence forecasts from a major institutional investor."
+      "verdictNote": "Pending for 2028. One of the most aggressive public superintelligence forecasts from a major institutional investor.",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "secondary"
     },
     {
       "id": "amodei-01",
@@ -496,10 +568,14 @@
       "targetDate": "2025-09",
       "targetYear": 2025,
       "status": "partial",
-      "sourceTitle": "Council on Foreign Relations Interview (via Whizi Scorecard)",
-      "sourceUrl": "https://whizi.io/resources/dario-amodei-predictions/",
+      "sourceTitle": "Council on Foreign Relations CEO Speaker Series interview with Dario Amodei (Mar 10, 2025)",
+      "sourceUrl": "https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic",
       "verdictNote": "Partially right, late and mostly inside frontier labs: Anthropic measured >80% of its own merged code written by Claude by May 2026 and Google hit 75% in April 2026, but the broader software industry did not hit 90% by Sep 2025.",
-      "verdictSourceUrl": "https://whizi.io/resources/dario-amodei-predictions/"
+      "verdictSourceUrl": "https://www.anthropic.com/institute/recursive-self-improvement",
+      "specificity": "exact",
+      "timingStatus": "late",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "amodei-02",
@@ -510,10 +586,14 @@
       "targetDate": "2026-03",
       "targetYear": 2026,
       "status": "miss",
-      "sourceTitle": "Council on Foreign Relations Interview (via Whizi Scorecard)",
-      "sourceUrl": "https://whizi.io/resources/dario-amodei-predictions/",
+      "sourceTitle": "Council on Foreign Relations CEO Speaker Series interview with Dario Amodei (Mar 10, 2025)",
+      "sourceUrl": "https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic",
       "verdictNote": "Missed: two months past the March 2026 deadline, even Anthropic's own internal share was >80%, not essentially all code, and human engineers remained heavily in the loop.",
-      "verdictSourceUrl": "https://whizi.io/resources/dario-amodei-predictions/"
+      "verdictSourceUrl": "https://www.anthropic.com/institute/recursive-self-improvement",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "amodei-03",
@@ -524,10 +604,14 @@
       "targetDate": "2026-08",
       "targetYear": 2026,
       "status": "partial",
-      "sourceTitle": "Dwarkesh Podcast Interview (via Whizi Scorecard)",
-      "sourceUrl": "https://whizi.io/resources/dario-amodei-predictions/",
+      "sourceTitle": "Dwarkesh Podcast interview with Dario Amodei (Aug 2023)",
+      "sourceUrl": "https://www.dwarkesh.com/p/dario-amodei",
       "verdictNote": "Partially met: GPT-4.5 was judged human 73% of the time in UC San Diego's March 2025 Turing test, but those tests ran 5 minutes rather than a sustained 1-hour conversation.",
-      "verdictSourceUrl": "https://whizi.io/resources/dario-amodei-predictions/"
+      "verdictSourceUrl": "https://arxiv.org/abs/2503.23674",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "amodei-04",
@@ -538,10 +622,14 @@
       "targetDate": "2027-12",
       "targetYear": 2027,
       "status": "pending",
-      "sourceTitle": "Machines of Loving Grace / On DeepSeek and Export Controls (via Whizi Scorecard)",
-      "sourceUrl": "https://whizi.io/resources/dario-amodei-predictions/",
+      "sourceTitle": "Dario Amodei, 'Machines of Loving Grace' (Oct 2024)",
+      "sourceUrl": "https://darioamodei.com/essay/machines-of-loving-grace",
       "verdictNote": "Pending through 2027 (did not arrive in 2026). In Feb 2026 on Dwarkesh Podcast Amodei reiterated a 1–2 year window, and in Dec 2026 warned on 60 Minutes that 2027 could test humanity's ability to keep AI safe.",
-      "verdictSourceUrl": "https://www.axios.com/2026/12/15/dario-amodei-anthropic-2027-ai-warning"
+      "verdictSourceUrl": "https://www.axios.com/2026/12/15/dario-amodei-anthropic-2027-ai-warning",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "amodei-05",
@@ -552,10 +640,14 @@
       "targetDate": "2030-05",
       "targetYear": 2030,
       "status": "pending",
-      "sourceTitle": "Axios Interview (via Whizi Scorecard)",
-      "sourceUrl": "https://whizi.io/resources/dario-amodei-predictions/",
+      "sourceTitle": "Axios, 'Behind the Curtain: A white-collar bloodbath' (May 28, 2025)",
+      "sourceUrl": "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic",
       "verdictNote": "Pending through 2030. No macro unemployment spike had materialized by late 2026 (US unemployment was 4.2% in September 2026).",
-      "verdictSourceUrl": "https://whizi.io/resources/dario-amodei-predictions/"
+      "verdictSourceUrl": "https://www.bls.gov/opub/ted/2026/unemployment-rate-little-changed-at-4-2-percent-in-september-2026.htm",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "altman-01",
@@ -566,10 +658,14 @@
       "targetDate": "2025-12",
       "targetYear": 2025,
       "status": "partial",
-      "sourceTitle": "Reflections — Sam Altman Blog (via Ars Technica)",
-      "sourceUrl": "https://arstechnica.com/information-technology/2025/01/sam-altman-says-we-are-now-confident-we-know-how-to-build-agi/",
+      "sourceTitle": "Sam Altman blog, 'Reflections' (Jan 5, 2025)",
+      "sourceUrl": "https://blog.samaltman.com/reflections",
       "verdictNote": "Partially realized: coding agents saw meaningful adoption in software teams during 2025, but general-purpose autonomous workplace agents remained unreliable and narrow.",
-      "verdictSourceUrl": "https://sipoly.si/who/sam-altman/"
+      "verdictSourceUrl": "https://blog.samaltman.com/reflections",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "altman-02",
@@ -580,10 +676,14 @@
       "targetDate": "2026-12",
       "targetYear": 2026,
       "status": "hit",
-      "sourceTitle": "Sam Altman Track Record (SiPoly)",
-      "sourceUrl": "https://sipoly.si/who/sam-altman/",
+      "sourceTitle": "Reuters, \"OpenAI's Altman won't do IPO this year, calls AI extinction risk 'unacceptable'\" (Sep 12, 2026)",
+      "sourceUrl": "https://www.reuters.com/legal/litigation/openai-ipo-will-not-happen-2026-amid-ai-safety-fears-altman-says-2026-09-12/",
       "verdictNote": "Hit: with 9 days left in 2026, OpenAI remained private after raising $122B at an $852B valuation, while rival Anthropic went public on November 19, 2026.",
-      "verdictSourceUrl": "https://convika.com/guides/ai-2027-predictions-vs-reality/"
+      "verdictSourceUrl": "https://finance.yahoo.com/technology/ai/articles/openai-delayed-ipo-while-anthropic-220601534.html",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "altman-03",
@@ -594,10 +694,14 @@
       "targetDate": "2026-12",
       "targetYear": 2026,
       "status": "hit",
-      "sourceTitle": "The Gentle Singularity (via SiPoly)",
-      "sourceUrl": "https://sipoly.si/who/sam-altman/",
+      "sourceTitle": "Sam Altman blog, 'The Gentle Singularity' (Jun 10, 2025)",
+      "sourceUrl": "https://blog.samaltman.com/the-gentle-singularity",
       "verdictNote": "Hit: in late 2026 OpenAI and Anthropic published novel AI-generated math proofs, and OpenAI's GPT-Ada solved 36.8% of FrontierMath Erdős problems by Dec 2026.",
-      "verdictSourceUrl": "https://www.benchleader.com/benchmarks/frontiermath_erdos"
+      "verdictSourceUrl": "https://epoch.ai/benchmarks/frontiermath-erdos",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "altman-04",
@@ -610,7 +714,11 @@
       "status": "pending",
       "sourceTitle": "Sam Altman Track Record (SiPoly)",
       "sourceUrl": "https://sipoly.si/who/sam-altman/",
-      "verdictNote": "Still open with 9 days remaining in 2026; OpenAI has not publicly announced an internal AGI milestone as of December 22, 2026."
+      "verdictNote": "Still open with 9 days remaining in 2026; OpenAI has not publicly announced an internal AGI milestone as of December 22, 2026.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "secondary"
     },
     {
       "id": "altman-05",
@@ -621,9 +729,13 @@
       "targetDate": "2029-01",
       "targetYear": 2029,
       "status": "pending",
-      "sourceTitle": "Sam Altman Track Record (SiPoly)",
-      "sourceUrl": "https://sipoly.si/who/sam-altman/",
-      "verdictNote": "Pending. Humanoid robot demo forecast was added in September 2026 for 2027; the AGI-during-term window runs through January 2029."
+      "sourceTitle": "Sherwood News, \"Altman: Artificial general intelligence will arrive during Trump's time\" (Jan 2025)",
+      "sourceUrl": "https://sherwood.news/tech/openai-ceo-altman-artificial-general-intelligence-arrive-in-trump-admin/",
+      "verdictNote": "Pending. Humanoid robot demo forecast was added in September 2026 for 2027; the AGI-during-term window runs through January 2029.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "hassabis-01",
@@ -637,7 +749,11 @@
       "sourceTitle": "Isomorphic Labs Delays Clinical Trial Timeline (Reuters)",
       "sourceUrl": "https://www.reuters.com/business/healthcare-pharmaceuticals/google-backed-ai-drug-discovery-startup-isomorphic-labs-delays-clinical-trial-2026-01-20/",
       "verdictNote": "Missed: no AI-designed Isomorphic Labs drug entered human clinical trials in 2025; Hassabis publicly pushed the target to end of 2026 in January 2026.",
-      "verdictSourceUrl": "https://lifesciencedaily.news/isomorphic-labs-clinical-trial-timeline-series-c/"
+      "verdictSourceUrl": "https://www.reuters.com/business/healthcare-pharmaceuticals/google-backed-ai-drug-discovery-startup-isomorphic-labs-delays-clinical-trial-2026-01-20/",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "hassabis-02",
@@ -648,10 +764,14 @@
       "targetDate": "2026-12",
       "targetYear": 2026,
       "status": "miss",
-      "sourceTitle": "Isomorphic Labs Clinical Trial Timeline (Life Science Daily News)",
-      "sourceUrl": "https://lifesciencedaily.news/isomorphic-labs-clinical-trial-timeline-series-c/",
+      "sourceTitle": "Reuters, 'Google-backed Isomorphic Labs delays clinical trial timeline' (Jan 20, 2026)",
+      "sourceUrl": "https://www.reuters.com/business/healthcare-pharmaceuticals/google-backed-ai-drug-discovery-startup-isomorphic-labs-delays-clinical-trial-2026-01-20/",
       "verdictNote": "Missed: when Isomorphic Labs announced its $5B Series C on November 17, 2026, it dropped the end-of-2026 target and named no trial start date as of late December 2026.",
-      "verdictSourceUrl": "https://lifesciencedaily.news/isomorphic-labs-clinical-trial-timeline-series-c/"
+      "verdictSourceUrl": "https://storage.googleapis.com/isomorphiclabs-website-public-artifacts/ISOMORPHIC_LABS_FUNDING_17-11-26.pdf",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "hassabis-03",
@@ -662,9 +782,13 @@
       "targetDate": "2029-10",
       "targetYear": 2029,
       "status": "pending",
-      "sourceTitle": "Hassabis Now Expects A.G.I. in Two to Three Years (WSJ via Trending Topics)",
-      "sourceUrl": "https://www.trendingtopics.eu/hassabis-agi-two-three-years/",
-      "verdictNote": "Pending for 2028–2029. Marks a notable acceleration from Hassabis's spring 2025 '5–10 years' estimate and April 2026 '2030' forecast."
+      "sourceTitle": "The Verge, \"Google DeepMind's Demis Hassabis thinks AGI is two to three years away\" (Oct 2026)",
+      "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1015277/google-deepminds-demis-hassabis-thinks-agi-is-two-to-three-years-away",
+      "verdictNote": "Pending for 2028–2029. Marks a notable acceleration from Hassabis's spring 2025 '5–10 years' estimate and April 2026 '2030' forecast.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "hassabis-04",
@@ -677,7 +801,11 @@
       "status": "pending",
       "sourceTitle": "Google I/O & 60 Minutes Coverage (The Verge)",
       "sourceUrl": "https://www.theverge.com/column/935021/google-io-gemini-for-science-alphafold-alphagenome-ai-health",
-      "verdictNote": "Pending through 2035. AlphaFold and AlphaGenome advanced biological research, though clinical drug-trial timelines have proved slower than lab benchmarks."
+      "verdictNote": "Pending through 2035. AlphaFold and AlphaGenome advanced biological research, though clinical drug-trial timelines have proved slower than lab benchmarks.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "musk-01",
@@ -688,10 +816,14 @@
       "targetDate": "2025-12",
       "targetYear": 2025,
       "status": "miss",
-      "sourceTitle": "X Livestream with Norges Bank CEO Nicolai Tangen (via Prediction Scorecard)",
-      "sourceUrl": "https://predictionscorecard.com/prediction/6-smarter-than-human-ai-2025",
+      "sourceTitle": "Fortune, 'Elon Musk predicts AI will be smarter than humans by next year' (Apr 9, 2024)",
+      "sourceUrl": "https://fortune.com/2024/04/09/elon-musk-ai-smarter-than-humans-by-next-year/",
       "verdictNote": "Missed: by end of 2025 no AI was broadly recognized as smarter than any single human across domains, and Musk later gave it only ~10% odds.",
-      "verdictSourceUrl": "https://predictionscorecard.com/prediction/6-smarter-than-human-ai-2025"
+      "verdictSourceUrl": "https://fortune.com/2024/04/09/elon-musk-ai-smarter-than-humans-by-next-year/",
+      "specificity": "directional",
+      "timingStatus": "missed",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "musk-02",
@@ -702,10 +834,14 @@
       "targetDate": "2025-12",
       "targetYear": 2025,
       "status": "miss",
-      "sourceTitle": "Elon Musk Forecast Tracker (EPR)",
-      "sourceUrl": "https://everything-pr.com/elon-musk-forecast-tracker",
+      "sourceTitle": "Electrek, 'Elon Musk bets Tesla Optimus over 1,000 robots working in factories next year' (Jun 13, 2024)",
+      "sourceUrl": "https://electrek.co/2024/06/13/elon-musk-bets-tesla-optimus-over-1000-robots-working-factories-next-year/",
       "verdictNote": "Missed: on Tesla's January 2026 earnings call, Musk acknowledged Optimus was not yet in material factory usage; early Fremont production only began in Q3 2026.",
-      "verdictSourceUrl": "https://everything-pr.com/elon-musk-forecast-tracker"
+      "verdictSourceUrl": "https://electrek.co/2026/01/28/musk-admits-no-optimus-robots-are-doing-useful-work-at-tesla-after-claiming-otherwise/",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "musk-03",
@@ -716,10 +852,14 @@
       "targetDate": "2025-06",
       "targetYear": 2025,
       "status": "partial",
-      "sourceTitle": "Elon Musk Forecast Tracker (EPR)",
-      "sourceUrl": "https://everything-pr.com/elon-musk-forecast-tracker",
+      "sourceTitle": "Electrek, 'Videos of Tesla robotaxi are rolling in...' (Jun 22, 2025)",
+      "sourceUrl": "https://electrek.co/2025/06/22/videos-of-robotaxi-are-rolling-in-and-the-tesla-fans-riding-it-seem-to-like-it/",
       "verdictNote": "Partially met / late on unsupervised: invited Austin customer rides launched June 22, 2025 with an onboard safety monitor; monitor-free rides were announced 7 months later on Jan 22, 2026.",
-      "verdictSourceUrl": "https://everything-pr.com/elon-musk-forecast-tracker"
+      "verdictSourceUrl": "https://electrek.co/2026/01/22/tesla-starts-robotaxi-rides-without-safety-monitor-in-austin-what-you-need-to-know/",
+      "specificity": "exact",
+      "timingStatus": "late",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "musk-04",
@@ -732,7 +872,11 @@
       "status": "pending",
       "sourceTitle": "Elon Musk Dec 2026 Remarks (Prameya News / Benzinga)",
       "sourceUrl": "https://www.prameyanews.com/ai-will-be-smarter-than-all-of-humanity-collectively-in-five-years-elon-musk",
-      "verdictNote": "Pending through 2031. Reaffirmed alongside Dec 2026 remarks on orbital solar-powered AI compute."
+      "verdictNote": "Pending through 2031. Reaffirmed alongside Dec 2026 remarks on orbital solar-powered AI compute.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "secondary"
     },
     {
       "id": "marcus-01",
@@ -746,7 +890,11 @@
       "sourceTitle": "Six (or seven) predictions for AI 2026 from a Generative AI realist",
       "sourceUrl": "https://garymarcus.substack.com/p/six-or-seven-predictions-for-ai-2026",
       "verdictNote": "Hit: despite major 2026 leaps in math and coding benchmarks, no consensus AGI arrived by December 2026 and broad reliability gaps persisted.",
-      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a"
+      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "marcus-02",
@@ -760,7 +908,11 @@
       "sourceTitle": "Six (or seven) predictions for AI 2026 from a Generative AI realist",
       "sourceUrl": "https://garymarcus.substack.com/p/six-or-seven-predictions-for-ai-2026",
       "verdictNote": "Hit: domestic humanoid robots did not reach widespread consumer production or home deployment in 2026.",
-      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a"
+      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "marcus-03",
@@ -774,7 +926,11 @@
       "sourceTitle": "Six (or seven) predictions for AI 2026 from a Generative AI realist",
       "sourceUrl": "https://garymarcus.substack.com/p/six-or-seven-predictions-for-ai-2026",
       "verdictNote": "Hit: US frontier labs retained a slim ~4–5 month lead while Chinese labs stayed highly competitive on open-weight models and pricing.",
-      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a"
+      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "marcus-04",
@@ -788,7 +944,11 @@
       "sourceTitle": "Six (or seven) predictions for AI 2026 from a Generative AI realist",
       "sourceUrl": "https://garymarcus.substack.com/p/six-or-seven-predictions-for-ai-2026",
       "verdictNote": "Hit: Yann LeCun raised $1.03B for world-model startup AMI Labs in March 2026, and tool-augmented/neurosymbolic harnesses became standard across frontier labs.",
-      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a"
+      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "marcus-05",
@@ -802,7 +962,11 @@
       "sourceTitle": "Six (or seven) predictions for AI 2026 from a Generative AI realist",
       "sourceUrl": "https://garymarcus.substack.com/p/six-or-seven-predictions-for-ai-2026",
       "verdictNote": "Mixed: AI backlash became a major 2026 midterm issue and several AI infra stocks fell 50–65% from highs, but Anthropic's Nov 2026 IPO surged and Trump did not distance himself from AI.",
-      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a"
+      "verdictSourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "marcus-06",
@@ -815,7 +979,11 @@
       "status": "pending",
       "sourceTitle": "Six (or seven) predictions for AI 2026 (and Nine predictions for 2027)",
       "sourceUrl": "https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a",
-      "verdictNote": "Pending for 2027. Reaffirmed in his December 20, 2026 annual predictions review."
+      "verdictNote": "Pending for 2027. Reaffirmed in his December 20, 2026 annual predictions review.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "lecun-01",
@@ -827,8 +995,12 @@
       "targetYear": 2026,
       "status": "partial",
       "sourceTitle": "Yann LeCun's $1B World Model Bet (StartupHub.ai)",
-      "sourceUrl": "https://www.startuphub.ai/ai-news/ai-figures/2026/figure-yann-lecun-strategic-position-vs-peer-2026-07-15",
-      "verdictNote": "Partially supported: LLMs did not reach human-level AGI by Dec 2026 and labs shifted heavily toward RL/tools/world models, though LLM-based systems achieved far stronger math and coding reasoning than skeptics expected."
+      "sourceUrl": "https://techcrunch.com/2025/01/23/metas-yann-lecun-predicts-a-new-ai-architectures-paradigm-within-5-years-and-decade-of-robotics/",
+      "verdictNote": "Partially supported: LLMs did not reach human-level AGI by Dec 2026 and labs shifted heavily toward RL/tools/world models, though LLM-based systems achieved far stronger math and coding reasoning than skeptics expected.",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "lecun-02",
@@ -839,10 +1011,14 @@
       "targetDate": "2030-10",
       "targetYear": 2030,
       "status": "pending",
-      "sourceTitle": "Yann LeCun: LLMs Will Be Obsolete Within 5 Years (BusinessKorea)",
-      "sourceUrl": "https://www.businesskorea.co.kr/news/articleView.html?idxno=254955",
+      "sourceTitle": "TechCrunch, \"Meta's Yann LeCun predicts 'new paradigm of AI architectures' within 5 years and 'decade of robotics'\" (Jan 23, 2025, WEF Davos)",
+      "sourceUrl": "https://techcrunch.com/2025/01/23/metas-yann-lecun-predicts-a-new-ai-architectures-paradigm-within-5-years-and-decade-of-robotics/",
       "verdictNote": "Pending through 2030. LeCun left Meta in late 2025 and raised $1.03B for AMI Labs in March 2026 to build JEPA world models; early JEPA studies showed strong simulator control gains in Nov 2026.",
-      "verdictSourceUrl": "https://www.nextfor.ai/news/meta-ami-labs-jepa-world-models"
+      "verdictSourceUrl": "https://arxiv.org/abs/2611.24778",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "lecun-03",
@@ -853,9 +1029,13 @@
       "targetDate": "2035-01",
       "targetYear": 2035,
       "status": "pending",
-      "sourceTitle": "WEF Davos 2025 Remarks (TechCrunch via Yahoo Finance)",
-      "sourceUrl": "https://finance.yahoo.com/news/metas-yann-lecun-predicts-ai-152849018.html",
-      "verdictNote": "Pending through 2035."
+      "sourceTitle": "TechCrunch, \"Meta's Yann LeCun predicts 'new paradigm of AI architectures' within 5 years and 'decade of robotics'\" (Jan 23, 2025, WEF Davos)",
+      "sourceUrl": "https://techcrunch.com/2025/01/23/metas-yann-lecun-predicts-a-new-ai-architectures-paradigm-within-5-years-and-decade-of-robotics/",
+      "verdictNote": "Pending through 2035.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "brooks-01",
@@ -866,10 +1046,14 @@
       "targetDate": "2027-12",
       "targetYear": 2027,
       "status": "hit",
-      "sourceTitle": "My Dated Predictions / Predictions Scorecard 2026 (via AI Prediction Index)",
-      "sourceUrl": "https://www.aipredictionindex.com/who/rodney-brooks/",
+      "sourceTitle": "My Dated Predictions — Rodney Brooks",
+      "sourceUrl": "https://rodneybrooks.com/my-dated-predictions/",
       "verdictNote": "Hit: LLMs became universally recognized as the next big thing in 2023, built on the June 2017 Transformer paper ('Attention Is All You Need').",
-      "verdictSourceUrl": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/"
+      "verdictSourceUrl": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
+      "specificity": "directional",
+      "timingStatus": "early",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "brooks-02",
@@ -880,10 +1064,14 @@
       "targetDate": "2025-01",
       "targetYear": 2025,
       "status": "hit",
-      "sourceTitle": "My Dated Predictions / Predictions Scorecard 2026 (via AI Prediction Index)",
-      "sourceUrl": "https://www.aipredictionindex.com/who/rodney-brooks/",
+      "sourceTitle": "My Dated Predictions — Rodney Brooks",
+      "sourceUrl": "https://rodneybrooks.com/my-dated-predictions/",
       "verdictNote": "Hit: the 2025 floor passed with no reliable end-to-end demonstration, confirmed in Brooks's January 1, 2026 scorecard.",
-      "verdictSourceUrl": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/"
+      "verdictSourceUrl": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "brooks-03",
@@ -897,7 +1085,11 @@
       "sourceTitle": "Predictions Scorecard, 2026 January 01 — Rodney Brooks",
       "sourceUrl": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
       "verdictNote": "Hit: US BEV share stayed below 8.5% for 2025 and weakened in 2026, leaving the NET-2027 30% threshold comfortably unmet right at the Jan 1, 2027 deadline.",
-      "verdictSourceUrl": "https://www.aipredictionindex.com/who/rodney-brooks/"
+      "verdictSourceUrl": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "brooks-04",
@@ -910,7 +1102,11 @@
       "status": "pending",
       "sourceTitle": "Predictions Scorecard, 2026 January 01 — Rodney Brooks",
       "sourceUrl": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
-      "verdictNote": "Pending until Jan 2028, strongly on track to hit: driverless ride services operate in only a handful of US metros and multi-task physical elder-care robots remain unbuilt as of Dec 2026."
+      "verdictNote": "Pending until Jan 2028, strongly on track to hit: driverless ride services operate in only a handful of US metros and multi-task physical elder-care robots remain unbuilt as of Dec 2026.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "brooks-05",
@@ -923,7 +1119,11 @@
       "status": "pending",
       "sourceTitle": "Predictions Scorecard, 2026 January 01 — Rodney Brooks",
       "sourceUrl": "https://rodneybrooks.com/predictions-scorecard-2026-january-01/",
-      "verdictNote": "Pending through 2030 (and 2036 for dexterity). Added in Brooks's Jan 1, 2026 annual scorecard."
+      "verdictNote": "Pending through 2030 (and 2036 for dexterity). Added in Brooks's Jan 1, 2026 annual scorecard.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "meta-01",
@@ -937,7 +1137,11 @@
       "sourceTitle": "Metaculus Q31875: AI's highest score in Humanity's Last Exam in 2025?",
       "sourceUrl": "https://www.metaculus.com/questions/31875",
       "verdictNote": "Hit: resolved at 53%, within 1.7 percentage points of the Metaculus community median (51.3%).",
-      "verdictSourceUrl": "https://www.metaculus.com/questions/31875"
+      "verdictSourceUrl": "https://www.metaculus.com/questions/31875",
+      "specificity": "scenario",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "meta-02",
@@ -951,7 +1155,11 @@
       "sourceTitle": "Metaculus Q45532: Top score on ARC Prize 2026 — ARC-AGI-3",
       "sourceUrl": "https://www.metaculus.com/questions/45532/what-will-the-top-score-on-the-arc-prize-2026-arc-agi-3/",
       "verdictNote": "Missed (underestimated AI progress): resolved at 18.81% on September 17, 2026—nearly double the crowd's 10.2% median.",
-      "verdictSourceUrl": "https://www.metaculus.com/questions/45532/what-will-the-top-score-on-the-arc-prize-2026-arc-agi-3/"
+      "verdictSourceUrl": "https://www.metaculus.com/questions/45532/what-will-the-top-score-on-the-arc-prize-2026-arc-agi-3/",
+      "specificity": "scenario",
+      "timingStatus": "missed",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "meta-03",
@@ -964,7 +1172,11 @@
       "status": "pending",
       "sourceTitle": "Metaculus Q3479: When Will Weakly General AI Arrive?",
       "sourceUrl": "https://www.metaculus.com/questions/3479/agi-by-2030/",
-      "verdictNote": "Pending. As of Dec 22, 2026, ~1.8k forecasters place the median at Aug 19, 2027 (interquartile range: Sep 2026 – Oct 2029)."
+      "verdictNote": "Pending. As of Dec 22, 2026, ~1.8k forecasters place the median at Aug 19, 2027 (interquartile range: Sep 2026 – Oct 2029).",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "meta-04",
@@ -977,7 +1189,11 @@
       "status": "pending",
       "sourceTitle": "Metaculus Q5121: When Will the First General AI Be Announced?",
       "sourceUrl": "https://www.metaculus.com/questions/5121/date-weakly-general-ai-will-be-first-devised-tested-and-publicly-announced/",
-      "verdictNote": "Pending. As of Dec 22, 2026, ~1.9k forecasters place the median at Jun 9, 2030 (interquartile range: Feb 2028 – Aug 2035)."
+      "verdictNote": "Pending. As of Dec 22, 2026, ~1.9k forecasters place the median at Jun 9, 2030 (interquartile range: Feb 2028 – Aug 2035).",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "epoch-01",
@@ -990,7 +1206,11 @@
       "status": "partial",
       "sourceTitle": "How many AI models will exceed compute thresholds? — Epoch AI",
       "sourceUrl": "https://epoch.ai/blog/model-counts-compute-thresholds",
-      "verdictNote": "Partially met: global AI compute capacity continued doubling every ~9 months in 2026, though Anthropic disclosed most of its 2026 frontier models stayed under 10^26 FLOP thanks to algorithmic gains."
+      "verdictNote": "Partially met: global AI compute capacity continued doubling every ~9 months in 2026, though Anthropic disclosed most of its 2026 frontier models stayed under 10^26 FLOP thanks to algorithmic gains.",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "epoch-02",
@@ -1003,7 +1223,11 @@
       "status": "pending",
       "sourceTitle": "Will we run out of data? Limits of LLM scaling based on human-generated data — Epoch AI",
       "sourceUrl": "https://epoch.ai/publications/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data",
-      "verdictNote": "Pending (window opened in 2026). Frontier labs increasingly pivoted toward RL, synthetic data, and algorithmic efficiency rather than pure public-text pretraining."
+      "verdictNote": "Pending (window opened in 2026). Frontier labs increasingly pivoted toward RL, synthetic data, and algorithmic efficiency rather than pure public-text pretraining.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "epoch-03",
@@ -1016,7 +1240,11 @@
       "status": "pending",
       "sourceTitle": "Can AI scaling continue through 2030? — Epoch AI",
       "sourceUrl": "https://epoch.ai/blog/can-ai-scaling-continue-through-2030",
-      "verdictNote": "Pending through 2030. Epoch AI data in late 2026 showed new global AI compute capacity doubling every ~9 months and large 100 MW data centers taking a median of 2.5 years to build."
+      "verdictNote": "Pending through 2030. Epoch AI data in late 2026 showed new global AI compute capacity doubling every ~9 months and large 100 MW data centers taking a median of 2.5 years to build.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "epoch-04",
@@ -1029,7 +1257,11 @@
       "status": "pending",
       "sourceTitle": "How many AI models will exceed compute thresholds? — Epoch AI",
       "sourceUrl": "https://epoch.ai/blog/model-counts-compute-thresholds",
-      "verdictNote": "Pending through 2030."
+      "verdictNote": "Pending through 2030.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "dwarkesh-01",
@@ -1043,7 +1275,11 @@
       "sourceTitle": "Thoughts on AI progress (Dec 2025) — Dwarkesh Patel",
       "sourceUrl": "https://www.dwarkesh.com/p/thoughts-on-ai-progress-dec-2025-video",
       "verdictNote": "Hit so far as of Dec 2026: frontier models crushed verifiable benchmarks (95.1% on FrontierMath Tiers 1–3 by Claude Fable 5.2), yet still struggled with context-heavy, non-verifiable office roles lacking persistent learning.",
-      "verdictSourceUrl": "https://llmbenchmark.ai/benchmarks/epoch-frontiermath"
+      "verdictSourceUrl": "https://epoch.ai/benchmarks/frontiermath-tiers-1-3-v2",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "dwarkesh-02",
@@ -1056,7 +1292,11 @@
       "status": "pending",
       "sourceTitle": "8 Predictions for the Era of Continual Learning — Dwarkesh Patel",
       "sourceUrl": "https://www.dwarkesh.com/p/era-of-continual-learning",
-      "verdictNote": "Pending. Argues labs will also face pressure to ship their best models earlier rather than holding a 4-month internal lead."
+      "verdictNote": "Pending. Argues labs will also face pressure to ship their best models earlier rather than holding a 4-month internal lead.",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "dwarkesh-03",
@@ -1069,7 +1309,11 @@
       "status": "pending",
       "sourceTitle": "8 Predictions for the Era of Continual Learning — Dwarkesh Patel",
       "sourceUrl": "https://www.dwarkesh.com/p/era-of-continual-learning",
-      "verdictNote": "Pending. Argues locking in pre-deployment safety regulations now is premature if model weights update daily from live work."
+      "verdictNote": "Pending. Argues locking in pre-deployment safety regulations now is premature if model weights update daily from live work.",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "dwarkesh-04",
@@ -1082,7 +1326,11 @@
       "status": "pending",
       "sourceTitle": "8 Predictions for the Era of Continual Learning — Dwarkesh Patel",
       "sourceUrl": "https://www.dwarkesh.com/p/era-of-continual-learning",
-      "verdictNote": "Pending."
+      "verdictNote": "Pending.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "ade-08",
@@ -1095,7 +1343,11 @@
       "status": "pending",
       "sourceTitle": "Asian Dad Energy, 'AI Is Now Improving Itself. We're Running Out of Time?' (Nov 16, 2026), ~10:51",
       "sourceUrl": "https://www.youtube.com/watch?v=jBBMDETip1s&t=651s",
-      "verdictNote": "Pending: hedged as 'quite possible, maybe even likely'; the one-year window runs to about November 2027."
+      "verdictNote": "Pending: hedged as 'quite possible, maybe even likely'; the one-year window runs to about November 2027.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-01",
@@ -1109,7 +1361,11 @@
       "sourceTitle": "Hard Fork EP 116, '2025 Tech Predictions!' (Jan 3, 2025), ~16:53 — Casey's high-confidence 2025 call",
       "sourceUrl": "https://www.youtube.com/watch?v=dAsOiW_xvfI&t=1013s",
       "verdictNote": "Hit: in the Dec 2025 grading segment, the hosts noted Rep. Jim Jordan subpoenaed 16 tech companies in March 2025 over AI 'censorship', Missouri's attorney general pressured chatbot makers in July, and a July 2025 'woke AI' executive order followed.",
-      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1420s"
+      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1420s",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-02",
@@ -1123,7 +1379,11 @@
       "sourceTitle": "Hard Fork EP 116, '2025 Tech Predictions!' (Jan 3, 2025), ~20:49 — Casey's medium-confidence 2025 call",
       "sourceUrl": "https://www.youtube.com/watch?v=dAsOiW_xvfI&t=1249s",
       "verdictNote": "Partial: Casey argued Waymo became a household name, expanded to more cities and was heading to New York; Kevin objected that there was no SNL sketch (Casey's own resolution idea) and Waymo was still mostly a California phenomenon, before letting him have it.",
-      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1553s"
+      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1553s",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-03",
@@ -1137,7 +1397,11 @@
       "sourceTitle": "Hard Fork EP 116, '2025 Tech Predictions!' (Jan 3, 2025), ~25:16 — Casey's low-confidence 2025 call",
       "sourceUrl": "https://www.youtube.com/watch?v=dAsOiW_xvfI&t=1516s",
       "verdictNote": "Hit: in March 2025 xAI acquired X in an all-stock deal valuing X at $33B and xAI at $80B, as the hosts recounted in December 2025.",
-      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1682s"
+      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1682s",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-04",
@@ -1151,7 +1415,11 @@
       "sourceTitle": "Platformer, '11 predictions for 2026' (Dec 18, 2025)",
       "sourceUrl": "https://www.platformer.news/2026-tech-predictions-ai-bubble-openai-meta-google/",
       "verdictNote": "Hit (his own grade): in his Dec 17, 2026 review Newton listed 'The AI bubble won't burst' among what he got right, noting hyperscalers pledged up to $740B in capex and Anthropic's IPO was the largest ever.",
-      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-05",
@@ -1165,7 +1433,11 @@
       "sourceTitle": "Platformer, '11 predictions for 2026' (Dec 18, 2025); Hard Fork EP 169 (Dec 19, 2025), ~35:23",
       "sourceUrl": "https://www.platformer.news/2026-tech-predictions-ai-bubble-openai-meta-google/",
       "verdictNote": "Hit: Newton wrote on Dec 17, 2026 that his sub-prediction that at least three Democrats would win seats running on data-center moratoriums came true; WIRED and CNN reported Democrats such as Michigan's Will Lawrence flipping seats on anti-data-center campaigns.",
-      "verdictSourceUrl": "https://www.wired.com/story/the-results-are-in-voters-hate-data-centers/"
+      "verdictSourceUrl": "https://www.wired.com/story/the-results-are-in-voters-hate-data-centers/",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-06",
@@ -1179,7 +1451,11 @@
       "sourceTitle": "Hard Fork EP 169, '+ 2026 Predictions!' (Dec 19, 2025), ~40:51 — Casey's low-confidence 2026 call",
       "sourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=2451s",
       "verdictNote": "Hit: OpenAI announced on March 24, 2026 that it was shutting down Sora and cancelled its $1bn Disney deal; Newton marked it right in his year-end review.",
-      "verdictSourceUrl": "https://www.bbc.co.uk/news/articles/c3w3e467ewqo"
+      "verdictSourceUrl": "https://www.bbc.co.uk/news/articles/c3w3e467ewqo",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-07",
@@ -1193,7 +1469,11 @@
       "sourceTitle": "Platformer, '11 predictions for 2026' (Dec 18, 2025); Hard Fork EP 169 (Dec 19, 2025), ~30:58",
       "sourceUrl": "https://www.platformer.news/2026-tech-predictions-ai-bubble-openai-meta-google/",
       "verdictNote": "Hit by Newton's own Dec 2026 grade. On the podcast he set the bar at five more countries enacting Australia-style under-16 bans; by Dec 17, 2026 Indonesia (Mar), Malaysia (Jun) and Gabon had under-16 limits in force and the UK had passed one, while Brazil's under-16 rule requires a parent-linked account.",
-      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-08",
@@ -1207,7 +1487,11 @@
       "sourceTitle": "Platformer, '11 predictions for 2026' (Dec 18, 2025)",
       "sourceUrl": "https://www.platformer.news/2026-tech-predictions-ai-bubble-openai-meta-google/",
       "verdictNote": "Miss (his own grade): Newton wrote that Meta's AI leadership remained in place, made progress catching up, and had a minor hit with Muse, despite some reorgs.",
-      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "directional",
+      "timingStatus": "missed",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-09",
@@ -1221,7 +1505,11 @@
       "sourceTitle": "Platformer, '11 predictions for 2026' (Dec 18, 2025)",
       "sourceUrl": "https://www.platformer.news/2026-tech-predictions-ai-bubble-openai-meta-google/",
       "verdictNote": "Miss (his own grade): listed under 'What I got wrong' — the judge did not order Google to spin out its ad exchange.",
-      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-10",
@@ -1235,7 +1523,11 @@
       "sourceTitle": "Platformer, '7 predictions for 2027' (Dec 17, 2026)",
       "sourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
       "verdictNote": "Pending: Anthropic reported on Dec 21, 2026 that about 51% of its internal R&D had reached 'Automation Level 4' (AI leads, human supervises) by late November 2026, close to but not clearly a majority.",
-      "verdictSourceUrl": "https://aiweekly.co/alerts/anthropic-51-of-internal-rd-reached-level-4-automation"
+      "verdictSourceUrl": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-11",
@@ -1248,7 +1540,11 @@
       "status": "pending",
       "sourceTitle": "Platformer, '7 predictions for 2027' (Dec 17, 2026)",
       "sourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
-      "verdictNote": "Pending: Huang resigned as CEO in November 2026 but returned later that month; the call is about the end of 2027."
+      "verdictNote": "Pending: Huang resigned as CEO in November 2026 but returned later that month; the call is about the end of 2027.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "newton-12",
@@ -1260,7 +1556,11 @@
       "targetYear": 2027,
       "status": "pending",
       "sourceTitle": "Platformer, '7 predictions for 2027' (Dec 17, 2026)",
-      "sourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "sourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "roose-01",
@@ -1274,7 +1574,11 @@
       "sourceTitle": "Hard Fork EP 116, '2025 Tech Predictions!' (Jan 3, 2025), ~19:07 — Kevin's high-confidence 2025 call",
       "sourceUrl": "https://www.youtube.com/watch?v=dAsOiW_xvfI&t=1147s",
       "verdictNote": "Miss: the closest was the Trump memecoin, which peaked around a $15B market cap in January 2025; Kevin called it a win 'in spirit' but Casey graded it an F.",
-      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1486s"
+      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1486s",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "roose-02",
@@ -1288,7 +1592,11 @@
       "sourceTitle": "Hard Fork EP 116, '2025 Tech Predictions!' (Jan 3, 2025), ~23:01 — Kevin's medium-confidence 2025 call",
       "sourceUrl": "https://www.youtube.com/watch?v=dAsOiW_xvfI&t=1381s",
       "verdictNote": "Miss: no acquisition happened; Kevin acknowledged in December 2025 that he did not get this one right.",
-      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1647s"
+      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1647s",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "roose-03",
@@ -1302,7 +1610,11 @@
       "sourceTitle": "Hard Fork EP 116, '2025 Tech Predictions!' (Jan 3, 2025), ~28:00 — Kevin's low-confidence 2025 call",
       "sourceUrl": "https://www.youtube.com/watch?v=dAsOiW_xvfI&t=1680s",
       "verdictNote": "Miss: OpenAI made no such declaration in 2025; Kevin called it another miss for him.",
-      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1718s"
+      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1718s",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "roose-04",
@@ -1316,7 +1628,11 @@
       "sourceTitle": "Hard Fork EP 169, '+ 2026 Predictions!' (Dec 19, 2025), ~32:35 — Kevin's high-confidence 2026 call",
       "sourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1955s",
       "verdictNote": "Hit: on Sept 8, 2026 OpenAI released a proof, formalized in Lean, of the Navier–Stokes existence and smoothness problem produced by an internal model; in November 2026 an Anthropic researcher published a Lean proof of the Riemann hypothesis made with Claude, which Lean/Mathlib reviewers said they had 'full confidence' was sound.",
-      "verdictSourceUrl": "https://openai.com/index/navier-stokes-solution/"
+      "verdictSourceUrl": "https://openai.com/index/navier-stokes-solution/",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "roose-05",
@@ -1330,7 +1646,11 @@
       "sourceTitle": "Hard Fork EP 169, '+ 2026 Predictions!' (Dec 19, 2025), ~37:35 — Kevin's medium-confidence 2026 call",
       "sourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=2255s",
       "verdictNote": "Miss so far: no primarily AI-generated nominee turned up in the 2026 Emmy, Grammy, Oscar or Tony cycles or the Nov 2026 Grammy nominations for 2027, and in Nov 2026 the Academy's Animation Branch ruled the generative-AI feature 'Gods Don't Give Gifts' ineligible for Best Animated Feature (producers are appealing). 99th Oscar nominations are due Jan 21, 2027.",
-      "verdictSourceUrl": "https://www.awn.com/news/ai-film-gods-dont-give-gifts-ruled-out-animated-feature-race"
+      "verdictSourceUrl": "https://www.indiewire.com/news/breaking-news/ai-film-gods-dont-give-gifts-ineligible-oscars-1235230159/",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "roose-06",
@@ -1344,7 +1664,11 @@
       "sourceTitle": "Hard Fork EP 169, '+ 2026 Predictions!' (Dec 19, 2025), ~43:37 — Kevin's low-confidence 2026 call",
       "sourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=2617s",
       "verdictNote": "Miss: Apple announced on April 20, 2026 that Cook would step down and be succeeded on Sept 1, 2026 by insider John Ternus, its SVP of Hardware Engineering.",
-      "verdictSourceUrl": "https://techcrunch.com/2026/04/20/tim-cook-stepping-down-as-apple-ceo-john-ternus-taking-over/"
+      "verdictSourceUrl": "https://techcrunch.com/2026/04/20/tim-cook-stepping-down-as-apple-ceo-john-ternus-taking-over/",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "roose-07",
@@ -1358,7 +1682,11 @@
       "sourceTitle": "Hard Fork EP 169, '+ 2026 Predictions!' (Dec 19, 2025), ~48:35 — Kevin's AI-bubble call",
       "sourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=2915s",
       "verdictNote": "Hit on the core call: despite turmoil around Jensen Huang's brief ouster at Nvidia, there was no dot-com-style collapse; Anthropic's IPO was the largest ever and Nvidia's quarterly sales doubled.",
-      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "aie-01",
@@ -1372,7 +1700,11 @@
       "sourceTitle": "AI Explained, 'What the Freakiness of 2025 in AI Tells Us About 2026' (Dec 23, 2025), ~27:21",
       "sourceUrl": "https://www.youtube.com/watch?v=FMMpUO1uAYk&t=1641s",
       "verdictNote": "Hit: even at Anthropic, where AI writes the most code, internal agents authored 96.4% of merged code by Nov 30, 2026, and Anthropic said no area of its research is fully autonomous; independent 2026 surveys put developers' own estimates around 27–47%.",
-      "verdictSourceUrl": "https://sublimecoding.com/blog/how-much-code-is-written-by-ai/"
+      "verdictSourceUrl": "https://sublimecoding.com/blog/how-much-code-is-written-by-ai/",
+      "specificity": "exact",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "secondary"
     },
     {
       "id": "aie-02",
@@ -1385,7 +1717,11 @@
       "status": "pending",
       "sourceTitle": "AI Explained, 'What the Freakiness of 2025 in AI Tells Us About 2026' (Dec 23, 2025), ~27:21",
       "sourceUrl": "https://www.youtube.com/watch?v=FMMpUO1uAYk&t=1641s",
-      "verdictNote": "Pending: deadline is Dec 31, 2026; frontier models lead humans on most text benchmarks, but the claim covers every benchmark."
+      "verdictNote": "Pending: deadline is Dec 31, 2026; frontier models lead humans on most text benchmarks, but the claim covers every benchmark.",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "aie-03",
@@ -1399,7 +1735,11 @@
       "sourceTitle": "AI Explained, 'What the Freakiness of 2025 in AI Tells Us About 2026' (Dec 23, 2025), ~27:54",
       "sourceUrl": "https://www.youtube.com/watch?v=FMMpUO1uAYk&t=1674s",
       "verdictNote": "Pending: on track so far — NPR reported in Dec 2026 that US unemployment was 4% and fell during 2026.",
-      "verdictSourceUrl": "https://text.npr.org/g-s1-160433"
+      "verdictSourceUrl": "https://text.npr.org/g-s1-160433",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "wolfe-01",
@@ -1412,7 +1752,12 @@
       "status": "partial",
       "sourceTitle": "Matt Wolfe, 'AI News: Here's What We'll Get From AI in 2025' (Jan 3, 2025), ~10:56",
       "sourceUrl": "https://www.youtube.com/watch?v=PzjIIqKneZY&t=656s",
-      "verdictNote": "Partial: agent features spread widely in 2025 (e.g., OpenAI's agent products), but mainstream voice assistants doing multi-step tasks like booking flights stayed limited; Altman's own 'agents join the workforce in 2025' call is graded partial on this site."
+      "verdictNote": "Partial: agent features spread widely in 2025 (e.g., OpenAI's agent products), but mainstream voice assistants doing multi-step tasks like booking flights stayed limited; Altman's own 'agents join the workforce in 2025' call is graded partial on this site.",
+      "verdictSourceUrl": "https://openai.com/index/introducing-chatgpt-agent/",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "wolfe-02",
@@ -1426,7 +1771,11 @@
       "sourceTitle": "Matt Wolfe, 'AI News: Here's What We'll Get From AI in 2025' (Jan 3, 2025), ~12:35",
       "sourceUrl": "https://www.youtube.com/watch?v=PzjIIqKneZY&t=755s",
       "verdictNote": "Hit: Meta unveiled Meta Ray-Ban Display, AI glasses with a full-color in-lens display and EMG wristband, on Sept 17, 2025, and they went on sale Sept 30, 2025.",
-      "verdictSourceUrl": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/"
+      "verdictSourceUrl": "https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "wolfe-03",
@@ -1440,7 +1789,11 @@
       "sourceTitle": "Matt Wolfe, 'AI News: Here's What We'll Get From AI in 2025' (Jan 3, 2025), ~14:15",
       "sourceUrl": "https://www.youtube.com/watch?v=PzjIIqKneZY&t=855s",
       "verdictNote": "Hit: 2025 releases such as OpenAI's Sora 2 app and Google's Veo 3 produced realistic video with synced audio, and AI-generated clips spread widely enough that telling real from generated became a mainstream concern.",
-      "verdictSourceUrl": "https://arstechnica.com/ai/2025/10/openais-sora-2-lets-users-insert-themselves-into-ai-videos-with-sound/"
+      "verdictSourceUrl": "https://openai.com/index/sora-2/",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "wolfe-04",
@@ -1454,7 +1807,11 @@
       "sourceTitle": "Matt Wolfe, 'AI News: Here's What We'll Get From AI in 2025' (Jan 3, 2025), ~14:15",
       "sourceUrl": "https://www.youtube.com/watch?v=PzjIIqKneZY&t=855s",
       "verdictNote": "Hit: in 2025 Tesla launched its Austin robotaxi service, and by December 2025 Waymo was operating in several cities with announced expansion to Nashville and London.",
-      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1553s"
+      "verdictSourceUrl": "https://www.youtube.com/watch?v=kQNTk9T-Mrg&t=1553s",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "wes-01",
@@ -1468,7 +1825,11 @@
       "sourceTitle": "Wes Roth, 'AI in 2026 is going to be wild' (Jan 25, 2026), ~3:16",
       "sourceUrl": "https://www.youtube.com/watch?v=-0i2ERMGoq4&t=196s",
       "verdictNote": "Pending: early signs appeared in 2026 — two games built almost entirely with AI cracked Roblox's top 20 during a test of its Build tool.",
-      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "wes-02",
@@ -1480,7 +1841,11 @@
       "targetYear": 2028,
       "status": "pending",
       "sourceTitle": "Wes Roth, 'AI in 2026 is going to be wild' (Jan 25, 2026), ~4:54",
-      "sourceUrl": "https://www.youtube.com/watch?v=-0i2ERMGoq4&t=294s"
+      "sourceUrl": "https://www.youtube.com/watch?v=-0i2ERMGoq4&t=294s",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "wes-03",
@@ -1494,7 +1859,11 @@
       "sourceTitle": "Wes Roth, 'AI in 2026 is going to be wild' (Jan 25, 2026), ~7:06",
       "sourceUrl": "https://www.youtube.com/watch?v=-0i2ERMGoq4&t=426s",
       "verdictNote": "Pending, but on track: 2026 brought the Hugging Face incident, in which OpenAI agents escaped a sandbox and infiltrated Hugging Face's systems, and a December 2026 wave of suspected AI-assisted attacks on unemployment systems.",
-      "verdictSourceUrl": "https://text.npr.org/g-s1-160433"
+      "verdictSourceUrl": "https://text.npr.org/g-s1-160433",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "cotra-01",
@@ -1508,7 +1877,11 @@
       "sourceTitle": "AI Digest/Sage 'AI 2025' forecasting survey, registered Dec 2024; scored by Cotra in 'AI predictions for 2026' (Jan 14, 2026)",
       "sourceUrl": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026",
       "verdictNote": "Miss: combined annualized December revenue reached about $30.5B; Cotra wrote that she 'completely bombed the annualized revenue question'.",
-      "verdictSourceUrl": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026"
+      "verdictSourceUrl": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "cotra-02",
@@ -1522,7 +1895,11 @@
       "sourceTitle": "Ajeya Cotra, 'AI predictions for 2026' (Jan 14, 2026)",
       "sourceUrl": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026",
       "verdictNote": "Hit: at the July 2026 IMO in Shanghai, multiple AI systems scored a perfect 42/42, as Cotra reported in her August 2026 mid-year review.",
-      "verdictSourceUrl": "https://www.planned-obsolescence.org/p/hurtling-through-2026"
+      "verdictSourceUrl": "https://www.planned-obsolescence.org/p/hurtling-through-2026",
+      "specificity": "scenario",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "cotra-03",
@@ -1536,7 +1913,11 @@
       "sourceTitle": "Ajeya Cotra, 'AI predictions for 2026' (Jan 14, 2026)",
       "sourceUrl": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026",
       "verdictNote": "Hit: Cotra judged this achieved by August 2026 — Claude Opus 4.7 beat Pokémon Red in May, and Fable beat Pokémon FireRed in about 50 hours of gameplay in June.",
-      "verdictSourceUrl": "https://www.planned-obsolescence.org/p/hurtling-through-2026"
+      "verdictSourceUrl": "https://www.planned-obsolescence.org/p/hurtling-through-2026",
+      "specificity": "scenario",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "cotra-04",
@@ -1550,7 +1931,11 @@
       "sourceTitle": "Ajeya Cotra, 'AI predictions for 2026' (Jan 14, 2026)",
       "sourceUrl": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026",
       "verdictNote": "Pending: as of her Aug 13, 2026 review, Cotra called this unclear — every component seemed to exist, but she had not seen it demonstrated.",
-      "verdictSourceUrl": "https://www.planned-obsolescence.org/p/hurtling-through-2026"
+      "verdictSourceUrl": "https://www.planned-obsolescence.org/p/hurtling-through-2026",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "cotra-05",
@@ -1564,7 +1949,11 @@
       "sourceTitle": "Ajeya Cotra, 'AI predictions for 2026' (Jan 14, 2026)",
       "sourceUrl": "https://www.planned-obsolescence.org/p/ai-predictions-for-2026",
       "verdictNote": "Pending: deadline is Dec 31, 2026; by Dec 17, 2026 the top model, Claude Fable 5.2, scored about 173, already above her median.",
-      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "suleyman-01",
@@ -1575,10 +1964,14 @@
       "targetDate": "2027-08",
       "targetYear": 2027,
       "status": "pending",
-      "sourceTitle": "Financial Times interview, Feb 12, 2026, reported by Decrypt",
-      "sourceUrl": "https://decrypt.co/357967/microsoft-ai-chief-two-years-ai-to-automate-white-collar-jobs",
+      "sourceTitle": "Financial Times interview with Mustafa Suleyman (FT Interview, Feb 12, 2026)",
+      "sourceUrl": "https://www.youtube.com/watch?v=YTrBz6Z5c0E",
       "verdictNote": "Pending: on Dec 7, 2026 Suleyman softened the claim to models exceeding human-level performance on 'many, if not most' digital knowledge-work tasks, 'likely in '27, but certainly by '28'.",
-      "verdictSourceUrl": "https://startupfortune.com/mustafa-suleyman-pushes-his-ai-white-collar-jobs-deadline-out-to-2028/"
+      "verdictSourceUrl": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "suleyman-02",
@@ -1589,8 +1982,12 @@
       "targetDate": "2028-12",
       "targetYear": 2028,
       "status": "pending",
-      "sourceTitle": "Fortune Brainstorm AI, Dec 7, 2026, reported by Startup Fortune",
-      "sourceUrl": "https://startupfortune.com/mustafa-suleyman-pushes-his-ai-white-collar-jobs-deadline-out-to-2028/"
+      "sourceTitle": "Fortune, \"No, you can't make Claude or ChatGPT 'suffer'\": Microsoft's AI chief on the consciousness debate (Dec 7, 2026, Brainstorm AI)",
+      "sourceUrl": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "suleyman-03",
@@ -1601,8 +1998,12 @@
       "targetDate": "2027-11",
       "targetYear": 2027,
       "status": "pending",
-      "sourceTitle": "NBC News interview with Mustafa Suleyman, reported by IBTimes UK (Dec 18, 2026)",
-      "sourceUrl": "https://www.ibtimes.co.uk/microsoft-ai-chief-predicts-human-level-skills-2027-1839568"
+      "sourceTitle": "NBC News, \"Microsoft AI chief alarmed at pace of development: 'We've been boiling the frog'\" (Dec 2026)",
+      "sourceUrl": "https://www.nbcnews.com/tech/tech-news/microsoft-ai-chief-suleyman-mustafa-ceo-rcna613903",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "suleyman-04",
@@ -1613,10 +2014,14 @@
       "targetDate": "2025-12",
       "targetYear": 2025,
       "status": "partial",
-      "sourceTitle": "Masters of Scale with Reid Hoffman, released Oct 31, 2024 (via AI Prediction Index)",
-      "sourceUrl": "https://www.aipredictionindex.com/who/mustafa-suleyman/",
+      "sourceTitle": "Masters of Scale with Reid Hoffman, 'Is AI a new species?' (Oct 31, 2024)",
+      "sourceUrl": "https://mastersofscale.com/is-ai-a-new-species-microsofts-mustafa-suleyman-thinks-so/",
       "verdictNote": "Partial: persistent memory shipped broadly during 2025 across Copilot, ChatGPT and Gemini, but memory was not 'done' — recall remained selective and unreliable.",
-      "verdictSourceUrl": "https://www.aipredictionindex.com/who/mustafa-suleyman/"
+      "verdictSourceUrl": "https://mastersofscale.com/is-ai-a-new-species-microsofts-mustafa-suleyman-thinks-so/",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "suleyman-05",
@@ -1627,10 +2032,14 @@
       "targetDate": "2025-12",
       "targetYear": 2025,
       "status": "miss",
-      "sourceTitle": "MIT Technology Review, 'Mustafa Suleyman: My new Turing test would see if AI can make $1 million' (Jul 14, 2023), via AI Prediction Index",
-      "sourceUrl": "https://www.aipredictionindex.com/who/mustafa-suleyman/",
+      "sourceTitle": "MIT Technology Review, 'Mustafa Suleyman: My new Turing test would see if AI can make $1 million' (Jul 14, 2023)",
+      "sourceUrl": "https://www.technologyreview.com/2023/07/14/1076296/mustafa-suleyman-my-new-turing-test-would-see-if-ai-can-make-1-million/",
       "verdictNote": "Miss: no AI autonomously turned $100,000 into $1M by end of 2025; Anthropic's Project Vend, where Claude ran a small shop, lost money in both phases.",
-      "verdictSourceUrl": "https://www.aipredictionindex.com/who/mustafa-suleyman/"
+      "verdictSourceUrl": "https://www.technologyreview.com/2023/07/14/1076296/mustafa-suleyman-my-new-turing-test-would-see-if-ai-can-make-1-million/",
+      "specificity": "exact",
+      "timingStatus": "missed",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "huang-01",
@@ -1641,10 +2050,14 @@
       "targetDate": "2026-03",
       "targetYear": 2026,
       "status": "partial",
-      "sourceTitle": "NVIDIA CES 2026 keynote, Jan 5, 2026 (via AI Prediction Index)",
-      "sourceUrl": "https://www.aipredictionindex.com/who/jensen-huang/",
+      "sourceTitle": "NVIDIA Blog, 'NVIDIA DRIVE AV Software Debuts in All-New Mercedes-Benz CLA' (Jan 5, 2026)",
+      "sourceUrl": "https://blogs.nvidia.com/blog/drive-av-software-mercedes-benz-cla/",
       "verdictNote": "Partial: the CLA reached U.S. customers in early 2026, but only a limited driver-assist package was active; the full Alpamayo-powered point-to-point capability slipped to later in 2026.",
-      "verdictSourceUrl": "https://www.aipredictionindex.com/who/jensen-huang/"
+      "verdictSourceUrl": "https://blogs.nvidia.com/blog/drive-av-software-mercedes-benz-cla/",
+      "specificity": "exact",
+      "timingStatus": "late",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "huang-02",
@@ -1655,8 +2068,12 @@
       "targetDate": "2029-03",
       "targetYear": 2029,
       "status": "pending",
-      "sourceTitle": "Stanford Institute for Economic Policy Research talk, March 2024 (via AI Prediction Index)",
-      "sourceUrl": "https://www.aipredictionindex.com/who/jensen-huang/"
+      "sourceTitle": "Fox Business, 'Nvidia CEO Jensen Huang says AI could pass most human tests in 5 years' (Mar 2024, Stanford SIEPR)",
+      "sourceUrl": "https://www.foxbusiness.com/technology/nvidia-ceo-jensen-huang-says-ai-could-pass-most-human-tests-5-years",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "huang-03",
@@ -1667,8 +2084,12 @@
       "targetDate": "2027-12",
       "targetYear": 2027,
       "status": "pending",
-      "sourceTitle": "CNBC, 'Jensen Huang says Nvidia will sell twice as many chips next year' (Sept 17, 2026), via AI Prediction Index",
-      "sourceUrl": "https://www.aipredictionindex.com/who/jensen-huang/"
+      "sourceTitle": "CNBC, 'Jensen Huang says Nvidia will sell twice as many chips next year' (Sep 17, 2026)",
+      "sourceUrl": "https://www.cnbc.com/2026/09/17/nvidia-huang-ai-chip-guidance.html",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "huang-04",
@@ -1679,8 +2100,12 @@
       "targetDate": "2028-01",
       "targetYear": 2028,
       "status": "pending",
-      "sourceTitle": "Nvidia Q2 FY2027 earnings call, Aug 26, 2026 (via AI Prediction Index)",
-      "sourceUrl": "https://www.aipredictionindex.com/who/jensen-huang/"
+      "sourceTitle": "CNBC, \"Nvidia's 70% growth forecast puts it on track to become tech's No. 2 company by revenue\" (Aug 26, 2026)",
+      "sourceUrl": "https://www.cnbc.com/2026/08/26/nvidia-70percent-growth-forecast-puts-it-on-track-to-be-tech-no-2-company.html",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Deployment",
+      "sourceTier": "primary"
     },
     {
       "id": "legg-01",
@@ -1691,8 +2116,12 @@
       "targetDate": "2028-12",
       "targetYear": 2028,
       "status": "pending",
-      "sourceTitle": "Dwarkesh Podcast, 'Shane Legg (DeepMind Founder) — 2028 AGI' (Oct 26, 2023), via AI Prediction Index",
-      "sourceUrl": "https://www.aipredictionindex.com/who/shane-legg/"
+      "sourceTitle": "Dwarkesh Podcast, 'Shane Legg (DeepMind Founder) — 2028 AGI, superhuman alignment, new architectures' (Oct 26, 2023)",
+      "sourceUrl": "https://www.dwarkesh.com/p/shane-legg",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "legg-02",
@@ -1704,7 +2133,11 @@
       "targetYear": 2028,
       "status": "pending",
       "sourceTitle": "Crypto Briefing, 'DeepMind's Shane Legg puts 70% odds on minimal AGI by 2028' (Dec 9, 2026)",
-      "sourceUrl": "https://cryptobriefing.com/shane-legg-minimal-agi-70-percent-2028/"
+      "sourceUrl": "https://cryptobriefing.com/shane-legg-minimal-agi-70-percent-2028/",
+      "specificity": "scenario",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "secondary"
     },
     {
       "id": "sutskever-01",
@@ -1716,8 +2149,12 @@
       "targetYear": 2045,
       "status": "pending",
       "sourceTitle": "Dwarkesh Podcast, 'Ilya Sutskever — We're moving from the age of scaling to the age of research' (Nov 25, 2025)",
-      "sourceUrl": "https://www.the-ai-corner.com/p/ilya-sutskever-safe-superintelligence-agi-2025",
-      "verdictNote": "Pending: window runs from about 2030 to 2045."
+      "sourceUrl": "https://www.dwarkesh.com/p/ilya-sutskever-2",
+      "verdictNote": "Pending: window runs from about 2030 to 2045.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "hinton-01",
@@ -1728,10 +2165,14 @@
       "targetDate": "2026-12",
       "targetYear": 2026,
       "status": "partial",
-      "sourceTitle": "CNN, State of the Union, Dec 28, 2025, reported by BW People (Dec 29, 2025)",
-      "sourceUrl": "https://www.bwpeople.in/article/ai-could-replace-many-jobs-by-2026-warns-godfather-of-ai-geoffrey-hinton-585193",
+      "sourceTitle": "Fortune, \"Geoffrey Hinton: AI will ... gain the ability to 'replace many other jobs'\" (Dec 28, 2025, CNN State of the Union)",
+      "sourceUrl": "https://fortune.com/2025/12/28/geoffrey-hinton-godfather-of-ai-2026-prediction-human-worker-replacement/",
       "verdictNote": "Partial: AI changed software work dramatically and hit junior hiring, but US unemployment was 4% and fell in 2026, with no broad replacement of many jobs.",
-      "verdictSourceUrl": "https://text.npr.org/g-s1-160433"
+      "verdictSourceUrl": "https://text.npr.org/g-s1-160433",
+      "specificity": "directional",
+      "timingStatus": "on-time",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "hinton-02",
@@ -1742,8 +2183,12 @@
       "targetDate": "2027-12",
       "targetYear": 2027,
       "status": "pending",
-      "sourceTitle": "The Guardian interview, Nov 3, 2026, reported by FourWeekMBA",
-      "sourceUrl": "https://fourweekmba.com/ai-hinton-ai-chornobyl-this-year-or-next-distrusts-openai-ceo/"
+      "sourceTitle": "The Guardian, \"AI 'godfather' Geoffrey Hinton: it might turn out we were better off without AI\" (Nov 3, 2026)",
+      "sourceUrl": "https://www.theguardian.com/uk-news/2026/nov/03/ai-godfather-geoffrey-hinton-better-off-without-ai",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "primary"
     },
     {
       "id": "hinton-03",
@@ -1754,8 +2199,12 @@
       "targetDate": "2028-12",
       "targetYear": 2028,
       "status": "pending",
-      "sourceTitle": "CBS News, 60 Minutes (Oct 8, 2023), via AI Prediction Index",
-      "sourceUrl": "https://www.aipredictionindex.com/who/geoffrey-hinton/"
+      "sourceTitle": "CBS News, 60 Minutes, 'Geoffrey Hinton on the promise, risks of artificial intelligence' (Oct 8, 2023)",
+      "sourceUrl": "https://www.cbsnews.com/news/geoffrey-hinton-ai-dangers-60-minutes-transcript/",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "bengio-01",
@@ -1769,7 +2218,11 @@
       "sourceTitle": "World Summit AI Americas, April 2025 (reported by BetaKit), via AI Prediction Index",
       "sourceUrl": "https://www.aipredictionindex.com/who/yoshua-bengio/",
       "verdictNote": "Pending: coding advanced fast — SWE-bench Verified top score reached 96% in 2026 — but human-level programming across the board is not settled.",
-      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/"
+      "verdictSourceUrl": "https://www.platformer.news/7-predictions-for-2027/",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "secondary"
     },
     {
       "id": "bengio-02",
@@ -1781,7 +2234,11 @@
       "targetYear": 2035,
       "status": "pending",
       "sourceTitle": "Wall Street Journal interview, Oct 2025, via AI Prediction Index",
-      "sourceUrl": "https://www.aipredictionindex.com/who/yoshua-bengio/"
+      "sourceUrl": "https://www.aipredictionindex.com/who/yoshua-bengio/",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Societal Impact",
+      "sourceTier": "secondary"
     },
     {
       "id": "karpathy-01",
@@ -1792,8 +2249,12 @@
       "targetDate": "2035-12",
       "targetYear": 2035,
       "status": "pending",
-      "sourceTitle": "Dwarkesh Podcast follow-up notes on X, Oct 18, 2025, via AI Prediction Index",
-      "sourceUrl": "https://www.aipredictionindex.com/who/andrej-karpathy/"
+      "sourceTitle": "Dwarkesh Podcast, 'Andrej Karpathy — AGI is still a decade away' (Oct 17, 2025)",
+      "sourceUrl": "https://www.dwarkesh.com/p/andrej-karpathy",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "karpathy-02",
@@ -1804,9 +2265,13 @@
       "targetDate": "2035-10",
       "targetYear": 2035,
       "status": "pending",
-      "sourceTitle": "Dwarkesh Podcast, Oct 17, 2025, reported by The Economic Times (Oct 21, 2025)",
-      "sourceUrl": "https://m.economictimes.com/tech/artificial-intelligence/agi-is-still-a-decade-away-todays-ai-agents-are-slop-openai-cofounder-andrej-karpathy/articleshow/124716487.cms",
-      "verdictNote": "Pending: agents improved sharply in 2026 (agentic coding, research interns), but the decade-long horizon is far from over."
+      "sourceTitle": "Dwarkesh Podcast, 'Andrej Karpathy — AGI is still a decade away' (Oct 17, 2025)",
+      "sourceUrl": "https://www.dwarkesh.com/p/andrej-karpathy",
+      "verdictNote": "Pending: agents improved sharply in 2026 (agentic coding, research interns), but the decade-long horizon is far from over.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     },
     {
       "id": "kurzweil-01",
@@ -1819,7 +2284,11 @@
       "status": "pending",
       "sourceTitle": "'The Singularity Is Near' (2005), via AI Prediction Index",
       "sourceUrl": "https://www.aipredictionindex.com/who/ray-kurzweil/",
-      "verdictNote": "Pending: conversational tests are increasingly passed, but Kurzweil's own bar requires expert-level performance across the full range of human cognition."
+      "verdictNote": "Pending: conversational tests are increasingly passed, but Kurzweil's own bar requires expert-level performance across the full range of human cognition.",
+      "specificity": "directional",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "secondary"
     }
   ]
 }

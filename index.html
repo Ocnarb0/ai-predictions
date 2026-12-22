@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Predictions Tracker — Who's Right About AI? End of 2026 Scorecard</title>
+  <meta name="description" content="A source-backed tracker of major AI predictors, their dated 2024–2027+ forecasts, and verified Hit / Partial / Miss / Pending verdicts as of December 22, 2026.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,650;6..72,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("ai-predictions-theme");
+        var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./favicon.svg" alt="" width="36" height="36">
+        <span>
+          <strong>AI Predictions Tracker</strong>
+          <em>End of 2026 Scorecard</em>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Page sections">
+        <a href="#scorecard">Scorecard</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#methodology">Methodology</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <p class="kicker">Public forecasting ledger · Reviewed monthly</p>
+      <h1>Who's Right About AI?</h1>
+      <p class="hero-deck">A dated, source-backed scorecard of lab leaders, skeptics, crowd forecasts, and commentators — graded against real outcomes through December 22, 2026.</p>
+      <div class="hero-meta">
+        <span class="badge" id="updated-badge">Loading dataset…</span>
+        <span class="badge badge-quiet">13 predictors · 62 predictions</span>
+        <span class="badge badge-quiet">Zero unsourced claims</span>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="kpi-heading">
+      <h2 id="kpi-heading" class="sr-only">Summary dashboard</h2>
+      <div class="kpi-grid" id="kpi-grid">
+        <article class="kpi-card">
+          <p class="kpi-label">Predictors tracked</p>
+          <p class="kpi-value" id="kpi-predictors">—</p>
+          <p class="kpi-note">Named public forecasters in this ledger</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Total predictions</p>
+          <p class="kpi-value" id="kpi-total">—</p>
+          <p class="kpi-note">Dated claims with source URLs</p>
+        </article>
+        <article class="kpi-card kpi-resolved">
+          <p class="kpi-label">Resolved calls</p>
+          <p class="kpi-value" id="kpi-resolved">—</p>
+          <div class="stack-bar" id="kpi-stack" role="img" aria-label="Resolved call mix"></div>
+          <p class="kpi-split" id="kpi-split">Hit · Partial · Miss</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Pending 2027+ calls</p>
+          <p class="kpi-value" id="kpi-pending">—</p>
+          <p class="kpi-note">Open forecasts due in 2027 or later</p>
+        </article>
+      </div>
+      <div class="load-error" id="load-error" hidden>
+        <strong>Could not load the prediction ledger.</strong>
+        <span id="load-error-detail">Check that <code>data/predictions.json</code> is available and reload the page.</span>
+      </div>
+    </section>
+
+    <section class="wrap section" id="scorecard" aria-labelledby="scorecard-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Leaderboard</p>
+          <h2 id="scorecard-heading">Predictor scorecard</h2>
+          <p class="section-lead">Resolved accuracy is <span class="mono">(hits + 0.5 × partials) / resolved calls</span>. Predictors with no resolved calls yet are marked separately — a brand-new 2027 book is not a zero score.</p>
+        </div>
+        <label class="sort-control">
+          <span>Sort predictors</span>
+          <select id="predictor-sort">
+            <option value="resolved">Most resolved calls</option>
+            <option value="hitRate">Highest hit rate</option>
+            <option value="pending2027">Most pending 2027+ calls</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+      <div class="predictor-grid" id="predictor-grid"></div>
+    </section>
+
+    <section class="wrap section" id="explorer" aria-labelledby="explorer-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">The ledger</p>
+          <h2 id="explorer-heading">Predictions explorer</h2>
+          <p class="section-lead">Search claims, filter by bucket, status, category, year, or predictor, then switch between cards and a target-year timeline.</p>
+        </div>
+        <div class="view-switch" role="group" aria-label="Explorer view">
+          <button type="button" class="view-btn is-active" data-view="cards" aria-pressed="true">Cards</button>
+          <button type="button" class="view-btn" data-view="timeline" aria-pressed="false">Timeline</button>
+        </div>
+      </div>
+
+      <div class="filters" id="filters">
+        <label class="search-field">
+          <span class="sr-only">Search predictions</span>
+          <input type="search" id="search-input" placeholder="Search claims, predictors, roles, or verdict notes" autocomplete="off">
+        </label>
+
+        <div class="filter-block">
+          <p class="filter-label">Bucket</p>
+          <div class="pill-row" id="bucket-pills" role="group" aria-label="Filter by bucket"></div>
+        </div>
+
+        <div class="filter-block">
+          <p class="filter-label">Status</p>
+          <div class="pill-row" id="status-pills" role="group" aria-label="Filter by status"></div>
+        </div>
+
+        <div class="filter-selects">
+          <label>
+            <span>Category</span>
+            <select id="category-filter">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+          <label>
+            <span>Predictor</span>
+            <select id="predictor-filter">
+              <option value="all">All predictors</option>
+            </select>
+          </label>
+          <div class="filter-block year-block">
+            <p class="filter-label">Target year</p>
+            <div class="pill-row" id="year-pills" role="group" aria-label="Filter by target year"></div>
+          </div>
+        </div>
+
+        <div class="filter-footer">
+          <p class="live-count" id="live-count">Showing 0 of 62 predictions</p>
+          <button type="button" class="text-btn" id="clear-filters">Clear filters</button>
+        </div>
+      </div>
+
+      <div id="cards-view" class="cards-view"></div>
+      <div id="timeline-view" class="timeline-view" hidden></div>
+      <p class="empty-state" id="empty-state" hidden>No predictions match these filters. Clear filters to restore the full ledger.</p>
+    </section>
+
+    <section class="wrap section" id="methodology" aria-labelledby="methodology-heading">
+      <p class="kicker">How to read this tracker</p>
+      <h2 id="methodology-heading">Methodology</h2>
+      <p class="methodology-note" id="methodology-note">Loading methodology…</p>
+      <div class="grade-grid">
+        <article>
+          <h3><span class="status-pill status-hit">Hit</span></h3>
+          <p>The predicted outcome clearly occurred on or before the stated deadline.</p>
+        </article>
+        <article>
+          <h3><span class="status-pill status-partial">Partial</span></h3>
+          <p>The outcome arrived in a narrow form, only internally, or slipped modestly past the deadline.</p>
+        </article>
+        <article>
+          <h3><span class="status-pill status-miss">Miss</span></h3>
+          <p>A 2025 or 2026 deadline passed without the predicted outcome.</p>
+        </article>
+        <article>
+          <h3><span class="status-pill status-pending">Pending</span></h3>
+          <p>The target date is 2027 or later, or the 2026 window is still open.</p>
+        </article>
+      </div>
+      <p class="review-note">This tracker is reviewed monthly. Grades, verdict notes, and source links are updated only when a public outcome or a newly dated prediction can be verified.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>AI Predictions Tracker · Static GitHub Pages site · Dataset last updated <span id="footer-updated">2026-12-22</span></p>
+      <p>Claims, dates, statuses, verdict notes, and URLs are taken verbatim from <a href="./data/predictions.json">data/predictions.json</a>.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="wrap noscript">This tracker needs JavaScript to load <code>data/predictions.json</code> and render the scorecard.</p>
+  </noscript>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

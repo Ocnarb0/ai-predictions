@@ -323,9 +323,11 @@
             ? '<span class="bucket-badge">' + escapeHtml(predictor.bucket) + "</span>"
             : "") +
         "</div>" +
-        '<p class="verdict-box"><strong>December 2026 verdict</strong>' +
-          escapeHtml(prediction.verdictNote) +
-        "</p>" +
+        (prediction.verdictNote
+          ? '<p class="verdict-box"><strong>December 2026 verdict</strong>' +
+            escapeHtml(prediction.verdictNote) +
+            "</p>"
+          : "") +
         '<div class="card-links">' +
           (source
             ? '<a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">Source: ' +

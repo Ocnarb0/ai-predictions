@@ -16,12 +16,13 @@ Then open [http://localhost:8000/](http://localhost:8000/). Relative paths keep 
 
 ## What the site shows
 
-- Summary KPIs computed from the ledger: predictors, total predictions, resolved Hit / Partial / Miss counts, and pending 2027+ calls
-- A sortable predictor scorecard with resolved accuracy `(hits + 0.5 × partials) / resolved calls`
-- An explorer with search, bucket / status / category / year / predictor filters, cards view, and a target-year timeline
+- Summary KPIs computed from the ledger: predictors, total predictions, resolved Hit / Partial / Miss counts, pending 2027+ calls, and primary-source coverage
+- A sortable predictor scorecard with outcome accuracy `(hits + 0.5 × partials) / resolved calls`, timing accuracy `(on-time + early) / resolved calls`, and Exact / Directional / Scenario counts
+- A 5 × 3 **Forecasting Camps by Track** matrix comparing camps across Capability, Deployment, and Societal Impact; clicking a cell filters the explorer
+- An explorer with search, bucket / status / track / specificity / source-tier / category / year / predictor filters, cards view, and a target-year timeline
 - Methodology notes and December 2026 verdicts, with source and verdict-evidence links
 
-Predictors with **zero resolved calls** (for example a brand-new 2027 book) are labeled as awaiting a first resolution. They are not scored as 0%.
+Predictors with **zero resolved calls** (for example a brand-new 2027 book) are labeled as awaiting a first resolution. They are not scored as 0%. Timing accuracy shows `—` when a predictor has no resolved calls.
 
 ## Dataset: `data/predictions.json`
 
@@ -55,7 +56,11 @@ Monthly updates should edit this file only, then refresh the site. Keep every cl
       "sourceTitle": "Original source title",
       "sourceUrl": "https://example.com/source",
       "verdictNote": "December 2026 grading note.",
-      "verdictSourceUrl": "https://example.com/evidence"
+      "verdictSourceUrl": "https://example.com/evidence",
+      "specificity": "exact",
+      "timingStatus": "pending",
+      "track": "Capability",
+      "sourceTier": "primary"
     }
   ]
 }
@@ -70,6 +75,10 @@ Monthly updates should edit this file only, then refresh the site. Keep every cl
 | `predictors[].bucket` | One of: `Forecasters & Papers`, `Lab Leaders`, `Skeptics`, `Benchmarks & Crowds`, `Creators & Commentators` |
 | `predictions[].status` | `hit`, `partial`, `miss`, or `pending` |
 | `predictions[].targetYear` | Used by the year filter and timeline (`2028+` groups 2028 and later) |
+| `predictions[].specificity` | `exact`, `directional`, or `scenario` |
+| `predictions[].timingStatus` | `on-time`, `early`, `late`, `missed`, or `pending` |
+| `predictions[].track` | `Capability`, `Deployment`, or `Societal Impact` |
+| `predictions[].sourceTier` | `primary` or `secondary` |
 | `verdictSourceUrl` | Optional. The Verdict evidence link appears only when this field is present |
 
 ### Grading
@@ -79,7 +88,7 @@ Monthly updates should edit this file only, then refresh the site. Keep every cl
 - **Miss** — a 2025 or 2026 deadline passed without the predicted outcome
 - **Pending** — the target date is 2027+ or the window is still open
 
-Resolved accuracy on the scorecard is `(hits + 0.5 × partials) / resolved calls`. Pending calls are excluded from that rate.
+Outcome accuracy on the scorecard is `(hits + 0.5 × partials) / resolved calls`. Timing accuracy is `(on-time + early) / resolved calls`. Pending calls are excluded from both rates.
 
 The tracker is reviewed monthly.
 

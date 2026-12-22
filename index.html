@@ -36,6 +36,7 @@
       </a>
       <nav class="header-nav" aria-label="Page sections">
         <a href="#scorecard">Scorecard</a>
+        <a href="#camps">Camps</a>
         <a href="#explorer">Explorer</a>
         <a href="#methodology">Methodology</a>
       </nav>
@@ -53,7 +54,8 @@
       <p class="hero-deck">A dated, source-backed scorecard of lab leaders, skeptics, crowd forecasts, and commentators — graded against real outcomes through December 22, 2026.</p>
       <div class="hero-meta">
         <span class="badge" id="updated-badge">Loading dataset…</span>
-        <span class="badge badge-quiet">13 predictors · 62 predictions</span>
+        <span class="badge badge-quiet" id="ledger-count-badge">Loading ledger…</span>
+        <span class="badge badge-quiet" id="primary-source-badge">Checking primary sources…</span>
         <span class="badge badge-quiet">Zero unsourced claims</span>
       </div>
     </section>
@@ -82,6 +84,11 @@
           <p class="kpi-value" id="kpi-pending">—</p>
           <p class="kpi-note">Open forecasts due in 2027 or later</p>
         </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Primary-sourced</p>
+          <p class="kpi-value" id="kpi-primary">—</p>
+          <p class="kpi-note" id="kpi-primary-note">Original papers, posts, filings, and interviews</p>
+        </article>
       </div>
       <div class="load-error" id="load-error" hidden>
         <strong>Could not load the prediction ledger.</strong>
@@ -94,13 +101,14 @@
         <div>
           <p class="kicker">Leaderboard</p>
           <h2 id="scorecard-heading">Predictor scorecard</h2>
-          <p class="section-lead">Resolved accuracy is <span class="mono">(hits + 0.5 × partials) / resolved calls</span>. Predictors with no resolved calls yet are marked separately — a brand-new 2027 book is not a zero score.</p>
+          <p class="section-lead">Outcome accuracy is <span class="mono">(hits + 0.5 × partials) / resolved calls</span>. Timing accuracy is <span class="mono">(on-time + early) / resolved calls</span>. Specificity counts show Exact, Directional, and Scenario claims so bold dated calls stand out from broad directional ones. Predictors with no resolved calls yet are marked separately — a brand-new 2027 book is not a zero score.</p>
         </div>
         <label class="sort-control">
           <span>Sort predictors</span>
           <select id="predictor-sort">
             <option value="resolved">Most resolved calls</option>
             <option value="hitRate">Highest hit rate</option>
+            <option value="timing">Highest timing accuracy</option>
             <option value="pending2027">Most pending 2027+ calls</option>
             <option value="name">Name</option>
           </select>
@@ -109,12 +117,25 @@
       <div class="predictor-grid" id="predictor-grid"></div>
     </section>
 
+    <section class="wrap section" id="camps" aria-labelledby="camps-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Camp vs. track</p>
+          <h2 id="camps-heading">Forecasting Camps by Track</h2>
+          <p class="section-lead">Each cell is that camp’s resolved accuracy on Capability, Deployment, or Societal Impact calls. Click a cell to filter the explorer to that camp and track.</p>
+        </div>
+      </div>
+      <div class="matrix-wrap" id="camp-track-matrix" aria-live="polite">
+        <p class="muted-placeholder">Loading camp comparison…</p>
+      </div>
+    </section>
+
     <section class="wrap section" id="explorer" aria-labelledby="explorer-heading">
       <div class="section-head">
         <div>
           <p class="kicker">The ledger</p>
           <h2 id="explorer-heading">Predictions explorer</h2>
-          <p class="section-lead">Search claims, filter by bucket, status, category, year, or predictor, then switch between cards and a target-year timeline.</p>
+          <p class="section-lead">Search claims, filter by bucket, status, track, specificity, source tier, category, year, or predictor, then switch between cards and a target-year timeline.</p>
         </div>
         <div class="view-switch" role="group" aria-label="Explorer view">
           <button type="button" class="view-btn is-active" data-view="cards" aria-pressed="true">Cards</button>
@@ -138,6 +159,21 @@
           <div class="pill-row" id="status-pills" role="group" aria-label="Filter by status"></div>
         </div>
 
+        <div class="filter-block">
+          <p class="filter-label">Track</p>
+          <div class="pill-row" id="track-pills" role="group" aria-label="Filter by track"></div>
+        </div>
+
+        <div class="filter-block">
+          <p class="filter-label">Specificity</p>
+          <div class="pill-row" id="specificity-pills" role="group" aria-label="Filter by specificity"></div>
+        </div>
+
+        <div class="filter-block">
+          <p class="filter-label">Source tier</p>
+          <div class="pill-row" id="source-tier-pills" role="group" aria-label="Filter by source tier"></div>
+        </div>
+
         <div class="filter-selects">
           <label>
             <span>Category</span>
@@ -158,7 +194,7 @@
         </div>
 
         <div class="filter-footer">
-          <p class="live-count" id="live-count">Showing 0 of 62 predictions</p>
+          <p class="live-count" id="live-count">Loading predictions…</p>
           <button type="button" class="text-btn" id="clear-filters">Clear filters</button>
         </div>
       </div>
@@ -188,6 +224,24 @@
         <article>
           <h3><span class="status-pill status-pending">Pending</span></h3>
           <p>The target date is 2027 or later, or the 2026 window is still open.</p>
+        </article>
+      </div>
+      <div class="audit-grid">
+        <article>
+          <h3>Specificity</h3>
+          <p><strong>Exact</strong> is a measurable numeric target, named release, or binary testable event. <strong>Directional</strong> is a broad qualitative trend. <strong>Scenario</strong> is a conditional, probabilistic, or multi-step forecast.</p>
+        </article>
+        <article>
+          <h3>Timing</h3>
+          <p><strong>On-time</strong> landed in the stated window. <strong>Early</strong> arrived noticeably ahead of the target date. <strong>Late</strong> slipped past the original deadline. <strong>Missed</strong> did not happen. Timing is scored separately from the Hit / Partial / Miss verdict.</p>
+        </article>
+        <article>
+          <h3>Tracks</h3>
+          <p><strong>Capability</strong> covers model intelligence, reasoning, coding, research, benchmarks, and AGI. <strong>Deployment</strong> covers products, adoption, revenue, markets, compute, and robotics. <strong>Societal Impact</strong> covers jobs, regulation, law, culture, safety, and politics.</p>
+        </article>
+        <article>
+          <h3>Source tier</h3>
+          <p><strong>Primary source</strong> means the source and verdict links point to original material. <strong>Secondary source</strong> means at least one link is an aggregator or commentary recap.</p>
         </article>
       </div>
       <p class="review-note">This tracker is reviewed monthly. Grades, verdict notes, and source links are updated only when a public outcome or a newly dated prediction can be verified.</p>

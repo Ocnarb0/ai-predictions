@@ -9,13 +9,43 @@
     "Benchmarks & Crowds",
     "Creators & Commentators"
   ];
+  var CAMPS = BUCKETS.slice(1);
   var STATUSES = ["All", "Hit", "Partial", "Miss", "Pending"];
+  var TRACKS = ["All", "Capability", "Deployment", "Societal Impact"];
+  var TRACK_VALUES = TRACKS.slice(1);
+  var SPECIFICITIES = ["All", "Exact", "Directional", "Scenario"];
+  var SOURCE_TIERS = ["All", "Primary", "Secondary"];
   var YEARS = ["All", "2025", "2026", "2027", "2028+"];
   var STATUS_KEY = {
     Hit: "hit",
     Partial: "partial",
     Miss: "miss",
     Pending: "pending"
+  };
+  var SPECIFICITY_KEY = {
+    Exact: "exact",
+    Directional: "directional",
+    Scenario: "scenario"
+  };
+  var SOURCE_TIER_KEY = {
+    Primary: "primary",
+    Secondary: "secondary"
+  };
+  var SPECIFICITY_LABEL = {
+    exact: "Exact",
+    directional: "Directional",
+    scenario: "Scenario"
+  };
+  var TIMING_LABEL = {
+    "on-time": "On-time",
+    early: "Early",
+    late: "Late",
+    missed: "Missed",
+    pending: "Pending"
+  };
+  var SOURCE_TIER_LABEL = {
+    primary: "Primary source",
+    secondary: "Secondary source"
   };
 
   var state = {
@@ -24,14 +54,15 @@
     query: "",
     bucket: "All",
     status: "All",
+    track: "All",
+    specificity: "All",
+    sourceTier: "All",
     category: "all",
     year: "All",
     predictorId: "all",
     sort: "resolved",
     view: "cards"
   };
-
-  var els = {};
 
   function $(id) {
     return document.getElementById(id);
@@ -80,10 +111,41 @@
     return String(targetYear);
   }
 
+  function formatPct(value) {
+    if (value == null) return "—";
+    return (Math.round(value * 1000) / 10) + "%";
+  }
+
   function countsFor(predictions) {
-    var counts = { hit: 0, partial: 0, miss: 0, pending: 0, total: predictions.length };
+    var counts = {
+      hit: 0,
+      partial: 0,
+      miss: 0,
+      pending: 0,
+      total: predictions.length,
+      exact: 0,
+      directional: 0,
+      scenario: 0,
+      onTime: 0,
+      early: 0,
+      late: 0,
+      missed: 0,
+      primary: 0,
+      secondary: 0
+    };
     predictions.forEach(function (item) {
       if (counts[item.status] != null) counts[item.status] += 1;
+      if (item.specificity === "exact") counts.exact += 1;
+      if (item.specificity === "directional") counts.directional += 1;
+      if (item.specificity === "scenario") counts.scenario += 1;
+      if (item.sourceTier === "primary") counts.primary += 1;
+      if (item.sourceTier === "secondary") counts.secondary += 1;
+      if (item.status !== "pending") {
+        if (item.timingStatus === "on-time") counts.onTime += 1;
+        if (item.timingStatus === "early") counts.early += 1;
+        if (item.timingStatus === "late") counts.late += 1;
+        if (item.timingStatus === "missed") counts.missed += 1;
+      }
     });
     counts.resolved = counts.hit + counts.partial + counts.miss;
     counts.pending2027 = predictions.filter(function (item) {
@@ -92,12 +154,22 @@
     counts.accuracy = counts.resolved
       ? (counts.hit + 0.5 * counts.partial) / counts.resolved
       : null;
+    counts.timingAccuracy = counts.resolved
+      ? (counts.onTime + counts.early) / counts.resolved
+      : null;
     return counts;
   }
 
   function predictorStats(predictorId) {
     return countsFor(state.data.predictions.filter(function (item) {
       return item.predictorId === predictorId;
+    }));
+  }
+
+  function campTrackStats(camp, track) {
+    return countsFor(state.data.predictions.filter(function (item) {
+      var predictor = state.predictorsById[item.predictorId] || {};
+      return predictor.bucket === camp && item.track === track;
     }));
   }
 
@@ -158,13 +230,25 @@
     select.innerHTML = html;
   }
 
+  function accuracyTone(accuracy) {
+    if (accuracy == null) return "tone-none";
+    if (accuracy >= 0.7) return "tone-high";
+    if (accuracy >= 0.4) return "tone-mid";
+    return "tone-low";
+  }
+
   function renderKpis() {
     var data = state.data;
     var counts = countsFor(data.predictions);
+    var primaryPct = data.predictions.length
+      ? Math.round((counts.primary / data.predictions.length) * 100)
+      : 0;
     $("kpi-predictors").textContent = String(data.predictors.length);
     $("kpi-total").textContent = String(data.predictions.length);
     $("kpi-resolved").textContent = String(counts.resolved);
     $("kpi-pending").textContent = String(counts.pending2027);
+    $("kpi-primary").textContent = counts.primary + " / " + data.predictions.length;
+    $("kpi-primary-note").textContent = primaryPct + "% of claims cite original material";
     $("kpi-split").textContent =
       counts.hit + " Hit · " + counts.partial + " Partial · " + counts.miss + " Miss";
 
@@ -180,11 +264,10 @@
 
     var updated = formatUpdated(data.lastUpdated);
     $("updated-badge").textContent = "Last updated " + updated;
-    var quietBadges = document.querySelectorAll(".badge-quiet");
-    if (quietBadges[0]) {
-      quietBadges[0].textContent =
-        data.predictors.length + " predictors · " + data.predictions.length + " predictions";
-    }
+    $("ledger-count-badge").textContent =
+      data.predictors.length + " predictors · " + data.predictions.length + " predictions";
+    $("primary-source-badge").textContent =
+      counts.primary + "/" + data.predictions.length + " primary-sourced · " + primaryPct + "%";
     $("footer-updated").textContent = data.lastUpdated;
     $("methodology-note").textContent = data.methodology;
   }
@@ -203,6 +286,12 @@
         if (bb !== aa) return bb - aa;
         return sb.resolved - sa.resolved || a.name.localeCompare(b.name);
       }
+      if (state.sort === "timing") {
+        var ta = sa.timingAccuracy == null ? -1 : sa.timingAccuracy;
+        var tb = sb.timingAccuracy == null ? -1 : sb.timingAccuracy;
+        if (tb !== ta) return tb - ta;
+        return sb.resolved - sa.resolved || a.name.localeCompare(b.name);
+      }
       if (state.sort === "pending2027") {
         if (sb.pending2027 !== sa.pending2027) return sb.pending2027 - sa.pending2027;
         return a.name.localeCompare(b.name);
@@ -213,12 +302,17 @@
     return list;
   }
 
+  function specificityBreakdown(stats) {
+    return "Exact " + stats.exact + " / Dir " + stats.directional + " / Scen " + stats.scenario;
+  }
+
   function renderLeaderboard() {
     var grid = $("predictor-grid");
     grid.innerHTML = sortedPredictors().map(function (predictor) {
       var stats = predictorStats(predictor.id);
       var source = safeUrl(predictor.primaryUrl);
       var accuracyHtml;
+      var timingHtml;
       if (stats.resolved === 0) {
         accuracyHtml =
           '<p class="unresolved-note">No resolved calls yet — ' +
@@ -226,14 +320,26 @@
           " pending prediction" +
           (stats.pending === 1 ? "" : "s") +
           " still open.</p>";
+        timingHtml =
+          '<div class="metric-pair">' +
+            '<p>Timing accuracy <strong>—</strong></p>' +
+            '<p class="spec-breakdown">' + escapeHtml(specificityBreakdown(stats)) + "</p>" +
+          "</div>";
       } else {
         var pct = Math.round(stats.accuracy * 1000) / 10;
+        var timingPct = formatPct(stats.timingAccuracy);
         accuracyHtml =
           '<div class="accuracy-block">' +
-          "<p>Resolved accuracy <strong>" + pct + "%</strong> · " +
+          "<p>Outcome accuracy <strong>" + pct + "%</strong> · " +
           stats.resolved + " resolved</p>" +
-          '<div class="accuracy-bar" role="img" aria-label="Resolved accuracy ' + pct + '%">' +
+          '<div class="accuracy-bar" role="img" aria-label="Outcome accuracy ' + pct + '%">' +
           '<span style="width:' + pct + '%"></span></div></div>';
+        timingHtml =
+          '<div class="metric-pair">' +
+            "<p>Timing accuracy <strong>" + escapeHtml(timingPct) + "</strong> · " +
+            (stats.onTime + stats.early) + " on-time or early</p>" +
+            '<p class="spec-breakdown">' + escapeHtml(specificityBreakdown(stats)) + "</p>" +
+          "</div>";
       }
 
       return (
@@ -254,6 +360,7 @@
             '<div class="count-chip"><strong>' + stats.pending + "</strong><span>Pending</span></div>" +
           "</div>" +
           accuracyHtml +
+          timingHtml +
           '<div class="predictor-actions">' +
             (source
               ? '<a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">Primary source</a>'
@@ -276,10 +383,93 @@
     });
   }
 
+  function matrixCellHtml(camp, track, stats) {
+    var tone = accuracyTone(stats.accuracy);
+    var accuracyLabel = stats.resolved ? formatPct(stats.accuracy) : "—";
+    var resolvedLabel = stats.resolved + " resolved";
+    var pendingLabel = stats.pending + " pending";
+    return (
+      '<button type="button" class="matrix-cell ' + tone + '" data-camp="' +
+      escapeHtml(camp) + '" data-track="' + escapeHtml(track) +
+      '" aria-label="' + escapeHtml(camp + ", " + track + ": " + accuracyLabel +
+        ", " + resolvedLabel + ", " + pendingLabel) + '">' +
+        '<strong class="matrix-acc">' + escapeHtml(accuracyLabel) + "</strong>" +
+        '<span class="matrix-resolved">' + escapeHtml(resolvedLabel) + "</span>" +
+        '<span class="matrix-pending">' + escapeHtml(pendingLabel) + "</span>" +
+      "</button>"
+    );
+  }
+
+  function renderCampMatrix() {
+    var wrap = $("camp-track-matrix");
+    var tableHead = TRACK_VALUES.map(function (track) {
+      return "<th scope=\"col\">" + escapeHtml(track) + "</th>";
+    }).join("");
+    var tableRows = CAMPS.map(function (camp) {
+      var cells = TRACK_VALUES.map(function (track) {
+        return "<td>" + matrixCellHtml(camp, track, campTrackStats(camp, track)) + "</td>";
+      }).join("");
+      return '<tr><th scope="row">' + escapeHtml(camp) + "</th>" + cells + "</tr>";
+    }).join("");
+
+    var stacked = CAMPS.map(function (camp) {
+      var cells = TRACK_VALUES.map(function (track) {
+        return (
+          '<div class="camp-stack-row">' +
+            '<p class="camp-stack-track">' + escapeHtml(track) + "</p>" +
+            matrixCellHtml(camp, track, campTrackStats(camp, track)) +
+          "</div>"
+        );
+      }).join("");
+      return (
+        '<article class="camp-stack-card">' +
+          "<h3>" + escapeHtml(camp) + "</h3>" +
+          cells +
+        "</article>"
+      );
+    }).join("");
+
+    wrap.innerHTML =
+      '<div class="matrix-scroll">' +
+        '<table class="camp-matrix">' +
+          "<thead><tr><th scope=\"col\">Camp</th>" + tableHead + "</tr></thead>" +
+          "<tbody>" + tableRows + "</tbody>" +
+        "</table>" +
+      "</div>" +
+      '<div class="camp-stack">' + stacked + "</div>";
+
+    wrap.querySelectorAll(".matrix-cell").forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyCampTrackFilter(
+          button.getAttribute("data-camp"),
+          button.getAttribute("data-track")
+        );
+      });
+    });
+  }
+
+  function applyCampTrackFilter(camp, track) {
+    state.query = "";
+    state.bucket = camp;
+    state.status = "All";
+    state.track = track;
+    state.specificity = "All";
+    state.sourceTier = "All";
+    state.category = "all";
+    state.year = "All";
+    state.predictorId = "all";
+    $("search-input").value = "";
+    renderExplorer();
+    $("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function matchesFilters(prediction) {
     var predictor = state.predictorsById[prediction.predictorId] || {};
     if (state.bucket !== "All" && predictor.bucket !== state.bucket) return false;
     if (state.status !== "All" && prediction.status !== STATUS_KEY[state.status]) return false;
+    if (state.track !== "All" && prediction.track !== state.track) return false;
+    if (state.specificity !== "All" && prediction.specificity !== SPECIFICITY_KEY[state.specificity]) return false;
+    if (state.sourceTier !== "All" && prediction.sourceTier !== SOURCE_TIER_KEY[state.sourceTier]) return false;
     if (state.category !== "all" && prediction.category !== state.category) return false;
     if (state.year !== "All" && yearBucket(prediction.targetYear) !== state.year) return false;
     if (state.predictorId !== "all" && prediction.predictorId !== state.predictorId) return false;
@@ -291,10 +481,19 @@
       prediction.verdictNote,
       prediction.category,
       prediction.sourceTitle,
+      prediction.track,
+      prediction.specificity,
+      prediction.timingStatus,
+      prediction.sourceTier,
       predictor.name,
       predictor.role
     ].join(" ").toLowerCase();
     return haystack.indexOf(q) !== -1;
+  }
+
+  function microBadge(className, label) {
+    if (!label) return "";
+    return '<span class="micro-badge ' + className + '">' + escapeHtml(label) + "</span>";
   }
 
   function predictionCard(prediction) {
@@ -302,9 +501,19 @@
     var source = safeUrl(prediction.sourceUrl);
     var evidence = prediction.verdictSourceUrl ? safeUrl(prediction.verdictSourceUrl) : "";
     var status = prediction.status;
+    var timingBadge = "";
+    if (status !== "pending" && prediction.timingStatus && prediction.timingStatus !== "pending") {
+      timingBadge = microBadge(
+        "timing-" + prediction.timingStatus,
+        TIMING_LABEL[prediction.timingStatus] || prediction.timingStatus
+      );
+    }
 
     return (
-      '<article class="prediction-card" data-prediction-id="' + escapeHtml(prediction.id) + '">' +
+      '<article class="prediction-card" data-prediction-id="' + escapeHtml(prediction.id) +
+        '" data-track="' + escapeHtml(prediction.track || "") +
+        '" data-specificity="' + escapeHtml(prediction.specificity || "") +
+        '" data-source-tier="' + escapeHtml(prediction.sourceTier || "") + '">' +
         '<div class="prediction-head">' +
           "<div>" +
             '<p class="predictor-chip">' + escapeHtml(predictor.name || prediction.predictorId) + "</p>" +
@@ -322,6 +531,9 @@
           (predictor.bucket
             ? '<span class="bucket-badge">' + escapeHtml(predictor.bucket) + "</span>"
             : "") +
+          microBadge("track-badge", prediction.track) +
+          microBadge("spec-badge spec-" + (prediction.specificity || ""), SPECIFICITY_LABEL[prediction.specificity] || prediction.specificity) +
+          timingBadge +
         "</div>" +
         (prediction.verdictNote
           ? '<p class="verdict-box"><strong>December 2026 verdict</strong>' +
@@ -329,6 +541,10 @@
             "</p>"
           : "") +
         '<div class="card-links">' +
+          microBadge(
+            "source-tier source-" + (prediction.sourceTier || ""),
+            SOURCE_TIER_LABEL[prediction.sourceTier] || prediction.sourceTier
+          ) +
           (source
             ? '<a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">Source: ' +
               escapeHtml(prediction.sourceTitle) + "</a>"
@@ -348,6 +564,18 @@
     });
     renderPills($("status-pills"), STATUSES, state.status, function (value) {
       state.status = value;
+      renderExplorer();
+    });
+    renderPills($("track-pills"), TRACKS, state.track, function (value) {
+      state.track = value;
+      renderExplorer();
+    });
+    renderPills($("specificity-pills"), SPECIFICITIES, state.specificity, function (value) {
+      state.specificity = value;
+      renderExplorer();
+    });
+    renderPills($("source-tier-pills"), SOURCE_TIERS, state.sourceTier, function (value) {
+      state.sourceTier = value;
       renderExplorer();
     });
     renderPills($("year-pills"), YEARS, state.year, function (value) {
@@ -404,6 +632,9 @@
     state.query = "";
     state.bucket = "All";
     state.status = "All";
+    state.track = "All";
+    state.specificity = "All";
+    state.sourceTier = "All";
     state.category = "all";
     state.year = "All";
     state.predictorId = "all";
@@ -474,6 +705,7 @@
     populateFilters();
     renderKpis();
     renderLeaderboard();
+    renderCampMatrix();
     renderExplorer();
   }
 

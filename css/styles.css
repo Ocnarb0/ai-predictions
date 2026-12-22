@@ -353,6 +353,7 @@ h2 {
 
 .section {
   padding: 56px 0 8px;
+  scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
 .section-head {
